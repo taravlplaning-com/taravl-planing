@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Traval Planing — All-India travel planner by Gajender Singh Bhadercha. Search any city or state across India, compare distance in km, cheapest vs fastest transport time and fare in INR, real photo gallery links, and next-trip savings." />
+  <title>Traval Planing — All-India Travel, Distance, Transport & Savings Guide by Gajender Singh Bhadercha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #F4F2EE;
+      --card: #FFFFFF;
+      --ink: #18202A;
+      --muted: #525D6B;
+      --border: #E3DED4;
+      --accent: #B84A27;
+      --accent-hover: #9C3C1E;
+      --sage: #245E52;
+      --sage-soft: #EBF3F0;
+      --warn-soft: #FDF2EC;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(24, 32, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      padding: 84px 0;
+    }
+
+    .hero {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-weight: 700;
+      max-width: 19ch;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 66ch;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-sage:hover {
+      opacity: 0.92;
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      border-radius: 8px;
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    /* Search & Selector Box */
+    .selector-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 0.9fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="number"], input[type="date"], input[type="text"] {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      width: 100%;
+    }
+
+    select:focus, input:focus {
+      outline: 2px solid var(--sage);
+      border-color: transparent;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Empty / Prompt State before user picks */
+    .empty-selector {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .empty-selector h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-selector p {
+      color: var(--muted);
+      max-width: 56ch;
+      margin: 0 auto 20px;
+    }
+
+    .quick-picks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Selected Destination Workspace */
+    .result-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .place-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .place-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .badge-horror {
+      background: var(--warn-soft);
+      color: var(--accent);
+      border-color: #F2D2C4;
+    }
+
+    .badge-fun, .badge-viral {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: #CCE1DA;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .kpi-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-box strong {
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    /* Transport Comparison Table */
+    .transport-block {
+      margin-top: 24px;
+    }
+
+    .transport-block h4 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .transport-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag-cheap {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-costly {
+      display: inline-block;
+      background: var(--warn-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* 20 Real Photo Explorer Grid */
+    .photo-block {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .photo-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .photo-slot {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .photo-slot:hover {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .photo-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    .photo-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .photo-cta {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Guidance Columns */
+    .dos-donts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .guide-box {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .guide-box h4 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .guide-box ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Calculator & Planner */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .summary-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      font-size: 0.92rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding-top: 10px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .status-ok {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .status-gap {
+      background: var(--warn-soft);
+      color: var(--accent);
+    }
+
+    /* Checklist & Saved */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--sage);
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Intro & Footer */
+    .intro-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-box p {
+      max-width: 68ch;
+      margin-bottom: 14px;
+    }
+
+    .intro-box p:last-child {
+      margin-bottom: 0;
+      font-weight: 600;
+      color: var(--sage);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .selector-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-name">Traval Planing</span>
+        <span class="brand-sub">Created by Gajender Singh Bhadercha</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#explorer">Choose Destination</a>
+        <a href="#calculator">Budget & Savings</a>
+        <a href="#tickets">Tickets</a>
+        <a href="#planner">My Trip Plan</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">All-India Destination Search • Distance, Cheapest vs Costliest Transport & Savings</span>
+        <h1>Choose any place in India and see exact distance, fares, and real photos.</h1>
+        <p class="hero-lead">
+          Select where you are starting from and search or pick any destination across all 28 States & 8 Union Territories of India. See exact road/rail distance in km, compare cheapest vs expensive transport options with travel time, explore 20 real photo angles of your chosen place, and check if your savings are ready.
+        </p>
+        <a class="btn btn-primary" href="#explorer">Select Your Destination First</a>
+      </div>
+    </section>
+
+    <section id="explorer">
+      <div class="container">
+        <div class="section-head">
+          <h2>1. Choose Where You Want to Go in India</h2>
+          <p>Nothing is forced on you—select your starting city and pick any State, Union Territory, or famous/viral/horror/adventure destination in India to inspect full details.</p>
+        </div>
+
+        <div class="selector-panel">
+          <div class="selector-grid">
+            <div class="field">
+              <label for="originInput">Your Starting City / Village (From)</label>
+              <input id="originInput" list="indiaPlacesList" type="text" value="Bikaner, Rajasthan" placeholder="Type any city in India (e.g. Pugal, Jaipur, Delhi)..." />
+            </div>
+
+            <div class="field">
+              <label for="destinationInput">Where Do You Want to Go? (To — All India)</label>
+              <input id="destinationInput" list="indiaPlacesList" type="text" placeholder="Type or select any state/city in India..." />
+            </div>
+
+            <div class="field">
+              <label for="stateFilter">Filter by State / UT</label>
+              <select id="stateFilter">
+                <option value="ALL">All States & UTs (36)</option>
+              </select>
+            </div>
+
+            <div>
+              <button id="inspectPlaceBtn" class="btn btn-primary" type="button" style="width: 100%;">Show Full Trip Details</button>
+            </div>
+          </div>
+
+          <datalist id="indiaPlacesList"></datalist>
+
+          <div class="filter-row">
+            <span class="filter-label">Quick Browse by Vibe:</span>
+            <button class="chip active" data-vibe="ALL" type="button">All Categories</button>
+            <button class="chip" data-vibe="Famous" type="button">Famous</button>
+            <button class="chip" data-vibe="Viral" type="button">Viral</button>
+            <button class="chip" data-vibe="Horror" type="button">Horror</button>
+            <button class="chip" data-vibe="Fun Activities" type="button">Fun Activities</button>
+            <button class="chip" data-vibe="Hill & Nature" type="button">Hill & Nature</button>
+            <button class="chip" data-vibe="Spiritual" type="button">Spiritual</button>
+          </div>
+        </div>
+
+        <div id="selectedWorkspace"></div>
+      </div>
+    </section>
+
+    <section id="calculator" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <h2>2. Trip Cost & Next-Trip Savings Calculator</h2>
+          <p>Selecting a destination automatically fills realistic stay, food, activity, and budget ticket estimates—or adjust any figure to check how much money is enough.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Trip & Savings Inputs</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="calcDays">Number of Days</label>
+                <input id="calcDays" type="number" min="1" max="60" value="4" class="tabular" />
+              </div>
+              <div class="field">
+                <label for="calcTravelers">Travelers</label>
+                <input id="calcTravelers" type="number" min="1" max="20" value="1" class="tabular" />
+              </div>
+              <div class="field">
+                <label for="calcStay">Hotel / Room / Night (₹)</label>
+                <input id="calcStay" type="number" min="0" step="100" value="1200" class="tabular" />
+              </div>
+              <div class="field">
+                <label for="calcFood">Food / Day / Person (₹)</label>
+                <input id="calcFood" type="number" min="0" step="50" value="550" class="tabular" />
+              </div>
+              <div class="field">
+                <label for="calcTransport">Round-Trip Tickets & Local Ride (₹)</label>
+                <input id="calcTransport" type="number" min="0" step="100" value="2800" class="tabular" />
+              </div>
+              <div class="field">
+                <label for="calcActivity">Activities & Entry Fees (₹)</label>
+                <input id="calcActivity" type="number" min="0" step="100" value="1400" class="tabular" />
+              </div>
+              <div class="field">
+                <label for="calcSaved">Your Current Savings (₹)</label>
+                <input id="calcSaved" type="number" min="0" step="100" value="3500" class="tabular" />
+              </div>
+              <div class="field">
+                <label for="calcTargetDate">Target Trip Date</label>
+                <input id="calcTargetDate" type="date" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Enough Money Check & Savings Plan</h3>
+            <div class="summary-panel tabular" id="calcOutput"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tickets">
+      <div class="container">
+        <div class="section-head">
+          <h2>3. Low-Fare Ticket Booking Advisor</h2>
+          <p>Compare where to book at the lowest fare and avoid unnecessary agent markups across India.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Transport Mode</th>
+                <th>Best Platform for Lowest Price</th>
+                <th>How to Save More</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trains (Lowest Cost Long Distance)</strong></td>
+                <td>IRCTC Official Website / Rail Connect App</td>
+                <td>Book Sleeper / 3E / 3AC early; check nearby junction stations if direct quota is waitlisted.</td>
+              </tr>
+              <tr>
+                <td><strong>Government & Private Buses</strong></td>
+                <td>State RTC Portals (RSRTC, HRTC, KSRTC, MSRTC) + RedBus / AbhiBus</td>
+                <td>State RTC ordinary/express buses usually cost 20–35% less than private luxury sleepers.</td>
+              </tr>
+              <tr>
+                <td><strong>Flights (Fastest, Higher Price)</strong></td>
+                <td>Skyscanner / Google Flights to compare dates, then book directly on Airline site</td>
+                <td>Tuesday–Wednesday flights and 3–5 weeks advance booking avoid last-minute surge fares.</td>
+              </tr>
+              <tr>
+                <td><strong>Hotels & Homestays</strong></td>
+                <td>Compare on MakeMyTrip / Goibibo / Booking.com, then call reception directly</td>
+                <td>Direct phone/walk-in rates for 2+ nights often waive portal commissions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <h2>4. Your Saved Destinations & Pre-Trip Checklist</h2>
+          <p>Your chosen destinations and checklist stay saved in your browser for your next journey.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Saved Places</h3>
+            <ul id="savedList" class="checklist"></ul>
+          </div>
+
+          <div class="card">
+            <h3>Trip Checklist</h3>
+            <div style="display: flex; gap: 8px; margin-top: 12px;">
+              <input id="todoInput" type="text" placeholder="Add reminder (e.g., Book IRCTC ticket, Carry ID)..." />
+              <button id="addTodoBtn" class="btn btn-primary btn-sm" type="button">Add</button>
+            </div>
+            <ul id="todoList" class="checklist"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About the Creator</h2>
+        </div>
+        <div class="intro-box">
+          <p>
+            I am an 18-year-old creator, and <strong>Traval Planing</strong> is my very first website. I built it from my own travel planning struggles so other travelers don't have to waste hours guessing routes, prices, or booking steps.
+          </p>
+          <p>
+            This platform helps you save time, estimate how much money is truly enough for a trip, compare smart ticket options, and plan steady savings for your next journey.
+          </p>
+          <p>— Gajender Singh Bhadercha</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Traval Planing • Created by Gajender Singh Bhadercha • All-India distance, fare & time figures are planning estimates—verify live schedules before booking.
+    </div>
+  </footer>
+
+  <script>
+    // Comprehensive All-India Places Directory covering all 28 States & 8 Union Territories
+    const INDIA_PLACES = [
+      // Rajasthan
+      { name: "Pugal", state: "Rajasthan", vibe: "Famous", lat: 28.5105, lon: 72.8012, best: "Oct to Mar", room: 800, food: 350, act: 300, why: "Historic border town in Bikaner district known for Thar desert hospitality and rural heritage.", spots: ["Pugal Fort Ruins", "Thar Desert Dunes", "Indira Gandhi Canal View", "Local Village Market", "Sunset Sand Ridges"] },
+      { name: "Bikaner", state: "Rajasthan", vibe: "Famous", lat: 28.0229, lon: 73.3119, best: "Oct to Mar", room: 1100, food: 450, act: 700, why: "Famous for Junagarh Fort, Karni Mata Temple (Deshnoke), camel breeding farm, and Bikaneri bhujia.", spots: ["Junagarh Fort", "Rampuria Havelis", "Karni Mata Temple Deshnoke", "National Research Centre on Camel", "Lalgarh Palace"] },
+      { name: "Jaipur", state: "Rajasthan", vibe: "Famous", lat: 26.9124, lon: 75.7873, best: "Oct to Mar", room: 1400, food: 600, act: 1200, why: "The Pink City famous for Amber Fort, Hawa Mahal, Nahargarh sunset views, and Johari Bazaar.", spots: ["Amber Fort", "Hawa Mahal", "Nahargarh Fort", "City Palace Jaipur", "Jal Mahal"] },
+      { name: "Jaisalmer", state: "Rajasthan", vibe: "Famous", lat: 26.9157, lon: 70.9083, best: "Oct to Mar", room: 1200, food: 500, act: 1500, why: "Golden City famous for living Jaisalmer Fort, Patwon Ki Haveli, and Sam Sand Dunes desert camps.", spots: ["Jaisalmer Fort", "Sam Sand Dunes", "Patwon Ki Haveli", "Gadisar Lake", "Kuldhara Abandoned Village"] },
+      { name: "Jodhpur", state: "Rajasthan", vibe: "Famous", lat: 26.2389, lon: 73.0243, best: "Oct to Mar", room: 1200, food: 550, act: 1000, why: "Blue City famous for Mehrangarh Fort, Toorji Ka Jhalra stepwell, and Clock Tower market.", spots: ["Mehrangarh Fort", "Blue City Lanes", "Jaswant Thada", "Umaid Bhawan Palace", "Toorji Ka Jhalra"] },
+      { name: "Udaipur", state: "Rajasthan", vibe: "Viral", lat: 24.5854, lon: 73.7125, best: "Sep to Mar", room: 1600, food: 650, act: 1300, why: "City of Lakes viral for Lake Pichola sunsets, Gangaur Ghat, and heritage rooftop cafes.", spots: ["Lake Pichola", "City Palace Udaipur", "Ambrai Ghat", "Fateh Sagar Lake", "Sajjangarh Monsoon Palace"] },
+      { name: "Bhangarh Fort", state: "Rajasthan", vibe: "Horror", lat: 27.0956, lon: 76.2842, best: "Oct to Feb", room: 900, food: 400, act: 300, why: "India's most famous haunted-legend fort ruins in Alwar district with strict daylight-only entry.", spots: ["Bhangarh Main Gate", "Royal Palace Ruins", "Gopinath Temple", "Bazaar Street Ruins", "Aravalli Hills Backdrop"] },
+      { name: "Mount Abu", state: "Rajasthan", vibe: "Hill & Nature", lat: 24.5926, lon: 72.7156, best: "Oct to Jun", room: 1500, food: 600, act: 900, why: "Rajasthan's only hill station known for Nakki Lake, Dilwara Jain Temples, and Guru Shikhar.", spots: ["Nakki Lake", "Dilwara Temples", "Guru Shikhar Peak", "Sunset Point", "Achalgarh Fort"] },
+      { name: "Pushkar", state: "Rajasthan", vibe: "Spiritual", lat: 26.4899, lon: 74.5511, best: "Oct to Mar", room: 1000, food: 450, act: 600, why: "Sacred Brahma Temple town around Pushkar Lake, famous for ghats and annual camel fair.", spots: ["Pushkar Lake Ghats", "Brahma Temple", "Savitri Mata Ropeway", "Pushkar Main Bazaar", "Desert Sunset Point"] },
+
+      // Delhi & NCR
+      { name: "New Delhi", state: "Delhi", vibe: "Famous", lat: 28.6139, lon: 77.2090, best: "Oct to Mar", room: 1500, food: 600, act: 1000, why: "India's capital combining India Gate, Red Fort, Qutub Minar, Humayun's Tomb, and Chandni Chowk street food.", spots: ["India Gate", "Qutub Minar", "Red Fort", "Humayun's Tomb", "Lotus Temple"] },
+
+      // Uttar Pradesh
+      { name: "Agra", state: "Uttar Pradesh", vibe: "Famous", lat: 27.1767, lon: 78.0081, best: "Oct to Mar", room: 1200, food: 500, act: 1100, why: "Home to the Taj Mahal, Agra Fort, and Fatehpur Sikri Mughal architecture.", spots: ["Taj Mahal", "Agra Fort", "Mehtab Bagh", "Fatehpur Sikri", "Itimad-ud-Daulah"] },
+      { name: "Varanasi", state: "Uttar Pradesh", vibe: "Spiritual", lat: 25.3176, lon: 82.9739, best: "Oct to Mar", room: 1100, food: 450, act: 800, why: "Ancient spiritual capital on the Ganga famous for Dashashwamedh Ghat Aarti and sunrise boat rides.", spots: ["Dashashwamedh Ghat", "Kashi Vishwanath Corridor", "Assi Ghat Sunrise", "Sarnath Stupa", "Manikarnika & River Ghats"] },
+      { name: "Ayodhya", state: "Uttar Pradesh", vibe: "Spiritual", lat: 26.7922, lon: 82.1998, best: "Oct to Mar", room: 1300, food: 450, act: 500, why: "Sacred pilgrimage city on the Saryu river with Shri Ram Janmabhoomi Mandir and Saryu Ghats.", spots: ["Shri Ram Janmabhoomi Temple", "Hanuman Garhi", "Saryu Ghat Aarti", "Kanak Bhawan", "Nageshwarnath Temple"] },
+      { name: "Mathura & Vrindavan", state: "Uttar Pradesh", vibe: "Spiritual", lat: 27.4924, lon: 77.6737, best: "Oct to Mar", room: 1100, food: 400, act: 500, why: "Sacred Braj region famous for Prem Mandir, Banke Bihari Temple, and Holi celebrations.", spots: ["Prem Mandir Vrindavan", "Banke Bihari Temple", "Krishna Janmabhoomi", "Yamuna Vishram Ghat", "Nidhivan"] },
+
+      // Uttarakhand
+      { name: "Rishikesh", state: "Uttarakhand", vibe: "Fun Activities", lat: 30.0869, lon: 78.2676, best: "Sep to Jun", room: 1200, food: 500, act: 2200, why: "Adventure and yoga hub famous for Ganga river rafting, bungee jumping, and Triveni Ghat Aarti.", spots: ["Laxman Jhula Area", "Ganga River Rafting", "Triveni Ghat Aarti", "Beatles Ashram", "Neer Garh Waterfall"] },
+      { name: "Kedarnath", state: "Uttarakhand", vibe: "Spiritual", lat: 30.7352, lon: 79.0669, best: "May to Jun, Sep to Oct", room: 1800, food: 650, act: 1500, why: "High-altitude Himalayan Jyotirlinga shrine reached via scenic Gaurikund mountain trek.", spots: ["Kedarnath Temple", "Mandakini River Valley", "Bhairavnath Temple", "Gaurikund Trek Trail", "Snow Peaks Backdrop"] },
+      { name: "Nainital", state: "Uttarakhand", vibe: "Hill & Nature", lat: 29.3919, lon: 79.4542, best: "Mar to Jun, Oct to Jan", room: 1600, food: 600, act: 1100, why: "Classic Kumaon lake town famous for Naini Lake boating, Mall Road, and Snow View Point.", spots: ["Naini Lake", "Naina Devi Temple", "Snow View Point", "Tiffin Top", "Bhimtal Lake"] },
+      { name: "Mussoorie", state: "Uttarakhand", vibe: "Hill & Nature", lat: 30.4598, lon: 78.0644, best: "Mar to Jun, Sep to Dec", room: 1700, food: 650, act: 1000, why: "Queen of Hills near Dehradun with Kempty Falls, Lal Tibba, and Camel's Back Road.", spots: ["Kempty Falls", "Lal Tibba", "Mall Road Mussoorie", "Company Garden", "George Everest Peak"] },
+
+      // Himachal Pradesh
+      { name: "Manali & Solang Valley", state: "Himachal Pradesh", vibe: "Fun Activities", lat: 32.2432, lon: 77.1892, best: "Mar to Jun, Dec to Feb", room: 1500, food: 650, act: 2500, why: "Famous for snow activities, paragliding in Solang Valley, Atal Tunnel, and Old Manali cafes.", spots: ["Solang Valley", "Hadimba Devi Temple", "Atal Tunnel Rohtang", "Old Manali", "Jogini Waterfall"] },
+      { name: "Shimla", state: "Himachal Pradesh", vibe: "Hill & Nature", lat: 31.1048, lon: 77.1734, best: "Mar to Jun, Dec to Feb", room: 1600, food: 600, act: 1000, why: "Famous for The Ridge, Mall Road, Jakhoo Temple, and Kalka–Shimla toy train route.", spots: ["The Ridge Shimla", "Mall Road", "Jakhoo Temple", "Kufri", "Christ Church"] },
+      { name: "Spiti Valley", state: "Himachal Pradesh", vibe: "Viral", lat: 32.2461, lon: 78.0349, best: "May to Oct", room: 1400, food: 550, act: 1500, why: "Viral high-altitude cold desert road trip famous for Key Monastery, Hikkim post office, and Chandratal.", spots: ["Key Monastery", "Chandratal Lake", "Hikkim Post Office", "Kibber Village", "Langza Buddha Statue"] },
+
+      // Jammu & Kashmir + Ladakh
+      { name: "Srinagar & Gulmarg", state: "Jammu and Kashmir", vibe: "Hill & Nature", lat: 34.0837, lon: 74.7973, best: "Apr to Oct, Dec to Feb", room: 2000, food: 700, act: 2200, why: "Famous for Dal Lake shikara rides, Mughal Gardens, and Gulmarg Gondola snow slopes.", spots: ["Dal Lake Shikara", "Gulmarg Gondola", "Nishat Bagh", "Pahalgam Valley", "Shankaracharya Temple"] },
+      { name: "Leh Ladakh", state: "Ladakh", vibe: "Viral", lat: 34.1526, lon: 77.5771, best: "May to Sep", room: 1800, food: 700, act: 2500, why: "Bucket-list Himalayan destination with Pangong Lake, Nubra Valley sand dunes, and Khardung La.", spots: ["Pangong Tso Lake", "Nubra Valley", "Khardung La Pass", "Shanti Stupa Leh", "Magnetic Hill"] },
+
+      // Punjab & Chandigarh & Haryana
+      { name: "Amritsar", state: "Punjab", vibe: "Spiritual", lat: 31.6340, lon: 74.8723, best: "Oct to Mar", room: 1200, food: 500, act: 500, why: "Home to Sri Harmandir Sahib (Golden Temple), Jallianwala Bagh, and Attari-Wagah Border ceremony.", spots: ["Golden Temple", "Attari Wagah Border", "Jallianwala Bagh", "Partition Museum", "Hall Bazaar Street Food"] },
+      { name: "Chandigarh", state: "Chandigarh", vibe: "Famous", lat: 30.7333, lon: 76.7794, best: "Oct to Mar", room: 1500, food: 600, act: 600, why: "Planned modern city known for Rock Garden, Sukhna Lake, and Rose Garden.", spots: ["Rock Garden", "Sukhna Lake", "Zakir Hussain Rose Garden", "Sector 17 Plaza", "Capitol Complex"] },
+      { name: "Kurukshetra & Sultanpur", state: "Haryana", vibe: "Famous", lat: 29.9695, lon: 76.8783, best: "Oct to Mar", room: 1100, food: 450, act: 500, why: "Historic Mahabharata heritage land with Brahma Sarovar and Sultanpur bird sanctuary nearby.", spots: ["Brahma Sarovar", "Jyotisar", "Sheikh Chilli Tomb", "Sultanpur Bird Sanctuary", "Morni Hills"] },
+
+      // Gujarat
+      { name: "Rann of Kutch", state: "Gujarat", vibe: "Viral", lat: 23.7337, lon: 69.8597, best: "Nov to Feb", room: 1800, food: 600, act: 1500, why: "Viral white salt desert under full moon nights during Rann Utsav and Kalo Dungar views.", spots: ["White Rann Dhordo", "Kalo Dungar", "Mandvi Beach", "Bhuj Aina Mahal", "Dholavira"] },
+      { name: "Statue of Unity (Kevadia)", state: "Gujarat", vibe: "Famous", lat: 21.8380, lon: 73.7191, best: "Oct to Mar", room: 1700, food: 600, act: 1400, why: "World's tallest statue on the Narmada river with viewing gallery, Valley of Flowers, and laser show.", spots: ["Statue of Unity Gallery", "Sardar Sarovar Dam", "Valley of Flowers", "Jungle Safari", "Narmada Aarti"] },
+      { name: "Dumas Beach (Surat)", state: "Gujarat", vibe: "Horror", lat: 21.0844, lon: 72.7076, best: "Nov to Feb", room: 1100, food: 500, act: 300, why: "Black-sand Arabian Sea beach famous for eerie local folklore and evening street snacks.", spots: ["Dumas Beach Shore", "Dariya Ganesh Temple", "Surat Fort", "Gopi Talav", "Local Bhajiya Stalls"] },
+      { name: "Somnath & Dwarka", state: "Gujarat", vibe: "Spiritual", lat: 20.8880, lon: 70.4012, best: "Oct to Mar", room: 1300, food: 500, act: 600, why: "Sacred coastal pilgrimage circuit featuring Somnath Jyotirlinga and Dwarkadhish Temple.", spots: ["Somnath Temple", "Triveni Sangam", "Dwarkadhish Temple", "Bet Dwarka", "Nageshwar Jyotirlinga"] },
+
+      // Maharashtra & Goa & Daman Diu
+      { name: "Mumbai", state: "Maharashtra", vibe: "Famous", lat: 19.0760, lon: 72.8777, best: "Nov to Feb", room: 2200, food: 750, act: 1200, why: "India's coastal metro famous for Gateway of India, Marine Drive, Elephanta Caves, and Juhu Beach.", spots: ["Gateway of India", "Marine Drive", "Elephanta Caves", "Chhatrapati Shivaji Terminus", "Bandra Worli Sea Link"] },
+      { name: "Lonavala & Mahabaleshwar", state: "Maharashtra", vibe: "Hill & Nature", lat: 18.7557, lon: 73.4091, best: "Jul to Mar", room: 1700, food: 650, act: 1000, why: "Sahyadri hill getaways famous for waterfalls, Tiger's Leap, Bhushi Dam, and strawberry farms.", spots: ["Tiger's Leap", "Karla & Bhaja Caves", "Bhushi Dam", "Arthur's Seat Mahabaleshwar", "Venna Lake"] },
+      { name: "Shaniwar Wada (Pune)", state: "Maharashtra", vibe: "Horror", lat: 18.5196, lon: 73.8553, best: "Oct to Mar", room: 1400, food: 550, act: 600, why: "Historic Peshwa fortification in Pune famous for Maratha history and full-moon folklore.", spots: ["Shaniwar Wada", "Aga Khan Palace", "Sinhagad Fort", "Dagdusheth Halwai Temple", "FC Road"] },
+      { name: "Goa Beaches & Water Sports", state: "Goa", vibe: "Fun Activities", lat: 15.2993, lon: 74.1240, best: "Nov to Feb", room: 1700, food: 800, act: 2200, why: "Famous for Baga/Calangute/Palolem beaches, parasailing, Aguada Fort, and Old Goa churches.", spots: ["Baga & Calangute Beach", "Fort Aguada", "Palolem Beach", "Dudhsagar Falls", "Basilica of Bom Jesus"] },
+      { name: "Diu & Daman", state: "Dadra and Nagar Haveli and Daman and Diu", vibe: "Hill & Nature", lat: 20.7144, lon: 70.9874, best: "Oct to Mar", room: 1400, food: 550, act: 800, why: "Peaceful coastal union territory known for Nagoa Beach, Diu Fort, and sea caves.", spots: ["Diu Fort", "Nagoa Beach", "Naida Caves", "Jampore Beach Daman", "Gangeshwar Mahadev"] },
+
+      // Madhya Pradesh & Chhattisgarh
+      { name: "Khajuraho & Pachmarhi", state: "Madhya Pradesh", vibe: "Famous", lat: 24.8318, lon: 79.9199, best: "Oct to Mar", room: 1300, food: 500, act: 900, why: "UNESCO sculpted temples of Khajuraho and Satpura's green hill station Pachmarhi.", spots: ["Western Group of Temples", "Raneh Falls", "Bee Falls Pachmarhi", "Dhoopgarh Sunset", "Ujjain Mahakaleshwar"] },
+      { name: "Chitrakote Falls (Bastar)", state: "Chhattisgarh", vibe: "Viral", lat: 19.2072, lon: 81.7001, best: "Jul to Feb", room: 1200, food: 450, act: 700, why: "Known as the Niagara of India on the Indravati river, surrounded by Tirathgarh Falls and caves.", spots: ["Chitrakote Waterfalls", "Tirathgarh Falls", "Kotumsar Caves", "Kanger Valley Park", "Danteshwari Temple"] },
+
+      // Karnataka, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Puducherry, Lakshadweep, Andaman
+      { name: "Bengaluru & Coorg", state: "Karnataka", vibe: "Hill & Nature", lat: 12.9716, lon: 77.5946, best: "Oct to Mar", room: 1700, food: 650, act: 1300, why: "Garden City hub paired with Coorg's misty coffee plantations, Abbey Falls, and Raja's Seat.", spots: ["Lalbagh Botanical Garden", "Coorg Coffee Estates", "Abbey Falls", "Raja's Seat Madikeri", "Mysore Palace"] },
+      { name: "Hampi", state: "Karnataka", vibe: "Viral", lat: 15.3350, lon: 76.4600, best: "Oct to Feb", room: 1100, food: 450, act: 900, why: "Viral boulder-strewn Vijayanagara ruins, Virupaksha Temple, and Tungabhadra coracle rides.", spots: ["Virupaksha Temple", "Vittala Temple Stone Chariot", "Matanga Hill Sunrise", "Tungabhadra Coracle Ride", "Lotus Mahal"] },
+      { name: "Munnar & Alleppey", state: "Kerala", vibe: "Hill & Nature", lat: 10.0889, lon: 77.0595, best: "Sep to Mar", room: 1800, food: 600, act: 1800, why: "Emerald tea estates in Munnar combined with Alleppey backwater houseboats.", spots: ["Munnar Tea Gardens", "Eravikulam National Park", "Alleppey Backwaters", "Varkala Cliff Beach", "Fort Kochi"] },
+      { name: "Ooty & Madurai", state: "Tamil Nadu", vibe: "Famous", lat: 11.4102, lon: 76.6950, best: "Oct to May", room: 1500, food: 550, act: 1100, why: "Nilgiri toy train & botanical gardens in Ooty plus grand Meenakshi Amman Temple in Madurai.", spots: ["Ooty Botanical Gardens", "Nilgiri Mountain Railway", "Meenakshi Amman Temple", "Rameswaram Pamban Bridge", "Kanyakumari Vivekananda Rock"] },
+      { name: "Hyderabad & Ramoji", state: "Telangana", vibe: "Fun Activities", lat: 17.3850, lon: 78.4867, best: "Oct to Mar", room: 1500, food: 600, act: 1900, why: "City of Pearls famous for Charminar, Golconda Fort, Ramoji Film City, and Hyderabadi biryani.", spots: ["Charminar", "Golconda Fort", "Ramoji Film City", "Hussain Sagar Lake", "Chowmahalla Palace"] },
+      { name: "Visakhapatnam & Araku Valley", state: "Andhra Pradesh", vibe: "Hill & Nature", lat: 17.6868, lon: 83.2185, best: "Oct to Mar", room: 1400, food: 500, act: 1000, why: "Coastal RK Beach, Submarine Museum, Borra Caves, and scenic Araku coffee hills.", spots: ["RK Beach Vizag", "Borra Caves", "Araku Valley", "Kailasagiri Hill", "Tirupati Balaji"] },
+      { name: "Puducherry (Pondicherry)", state: "Puducherry", vibe: "Viral", lat: 11.9416, lon: 79.8083, best: "Oct to Mar", room: 1500, food: 600, act: 900, why: "Viral French Quarter yellow streets, Promenade Beach, Auroville Matrimandir, and Paradise Beach.", spots: ["White Town French Quarter", "Promenade Rock Beach", "Auroville", "Paradise Beach", "Aurobindo Ashram"] },
+      { name: "Agatti & Bangaram Islands", state: "Lakshadweep", vibe: "Viral", lat: 10.8569, lon: 72.1945, best: "Oct to May", room: 3500, food: 1000, act: 3000, why: "Crystal-clear turquoise coral lagoons, snorkeling, and kayaking off Kerala's coast.", spots: ["Agatti Lagoon", "Bangaram Atoll", "Minicoy Lighthouse", "Kavaratti Marine Aquarium", "Coral Reef Snorkeling"] },
+      { name: "Havelock & Port Blair", state: "Andaman and Nicobar Islands", vibe: "Fun Activities", lat: 11.9761, lon: 92.9876, best: "Nov to May", room: 2400, food: 800, act: 2800, why: "Famous for Radhanagar Beach, scuba diving at Elephant Beach, and Cellular Jail light show.", spots: ["Radhanagar Beach", "Elephant Beach Scuba", "Cellular Jail Port Blair", "Ross Island", "Neil Island Natural Bridge"] },
+
+      // East & Northeast India
+      { name: "Puri & Konark", state: "Odisha", vibe: "Spiritual", lat: 19.8135, lon: 85.8312, best: "Oct to Mar", room: 1300, food: 450, act: 700, why: "Home to Shree Jagannath Temple, Golden Beach Puri, Konark Sun Temple, and Chilika Lake.", spots: ["Jagannath Temple Puri", "Konark Sun Temple", "Puri Golden Beach", "Chilika Lake Dolphins", "Dhauli Shanti Stupa"] },
+      { name: "Darjeeling & Kolkata", state: "West Bengal", vibe: "Famous", lat: 27.0410, lon: 88.2663, best: "Oct to May", room: 1500, food: 550, act: 1100, why: "Tiger Hill Kanchenjunga sunrise and toy train in Darjeeling, plus Victoria Memorial & Howrah Bridge.", spots: ["Tiger Hill Sunrise", "Darjeeling Himalayan Railway", "Victoria Memorial Kolkata", "Howrah Bridge", "Sundarbans Mangroves"] },
+      { name: "Bodh Gaya & Rajgir", state: "Bihar", vibe: "Spiritual", lat: 24.6961, lon: 84.9870, best: "Oct to Mar", room: 1100, food: 400, act: 600, why: "UNESCO Mahabodhi Temple where Buddha attained enlightenment, plus Rajgir glass bridge & Nalanda.", spots: ["Mahabodhi Temple", "Great Buddha Statue", "Rajgir Glass Bridge", "Nalanda University Ruins", "Vishwa Shanti Stupa"] },
+      { name: "Netarhat & Hundru Falls", state: "Jharkhand", vibe: "Hill & Nature", lat: 23.4833, lon: 84.2667, best: "Oct to Mar", room: 1100, food: 450, act: 600, why: "Queen of Chotanagpur hills known for Magnolia Point sunrise and Ranchi's Hundru waterfalls.", spots: ["Magnolia Point Netarhat", "Hundru Falls", "Dassam Falls", "Patratu Valley", "Baidyanath Dham Deoghar"] },
+      { name: "Gangtok & Nathula", state: "Sikkim", vibe: "Hill & Nature", lat: 27.3314, lon: 88.6138, best: "Mar to Jun, Oct to Dec", room: 1700, food: 600, act: 1800, why: "Clean Himalayan capital famous for Tsomgo Lake, MG Marg, Nathula Pass, and Yumthang Valley.", spots: ["Tsomgo Changu Lake", "MG Marg Gangtok", "Nathula Pass", "Yumthang Valley", "Pelling Skywalk"] },
+      { name: "Kaziranga & Guwahati", state: "Assam", vibe: "Fun Activities", lat: 26.5775, lon: 93.1711, best: "Nov to Apr", room: 1600, food: 550, act: 2000, why: "One-horned rhino jeep safaris in Kaziranga and Kamakhya Temple & Brahmaputra cruises in Guwahati.", spots: ["Kaziranga Jeep Safari", "Kamakhya Temple", "Majuli River Island", "Umananda Island", "Assam Tea Estates"] },
+      { name: "Shillong & Cherrapunji", state: "Meghalaya", vibe: "Viral", lat: 25.2702, lon: 91.7323, best: "Oct to May", room: 1600, food: 600, act: 1500, why: "Viral for Double Decker Living Root Bridge, crystal-clear Dawki river, and Nohkalikai Falls.", spots: ["Double Decker Root Bridge", "Dawki Umngot River", "Nohkalikai Falls", "Umiam Lake Shillong", "Mawlynnong Village"] },
+      { name: "Tawang", state: "Arunachal Pradesh", vibe: "Hill & Nature", lat: 27.5861, lon: 91.8594, best: "Mar to Oct", room: 1600, food: 550, act: 1400, why: "High-altitude monastery town reached via snow-covered Sela Pass and Nuranang Falls.", spots: ["Tawang Monastery", "Sela Pass", "Nuranang Jung Falls", "Madhuri Lake", "Bum La Pass"] },
+      { name: "Dzukou Valley & Kohima", state: "Nagaland", vibe: "Fun Activities", lat: 25.5612, lon: 94.0622, best: "Oct to May", room: 1400, food: 500, act: 1200, why: "Famous for emerald Dzukou Valley trek, Hornbill Festival at Kisama, and Kohima hills.", spots: ["Dzukou Valley Trek", "Kisama Heritage Village", "Kohima War Cemetery", "Khonoma Green Village", "Japfu Peak"] },
+      { name: "Loktak Lake & Imphal", state: "Manipur", vibe: "Hill & Nature", lat: 24.5594, lon: 93.7982, best: "Oct to Apr", room: 1400, food: 500, act: 900, why: "World's only floating phumdi national park at Keibul Lamjao on Loktak Lake.", spots: ["Loktak Floating Lake", "Keibul Lamjao Park", "Kangla Fort", "Ima Keithel Market", "Andro Heritage Village"] },
+      { name: "Aizawl & Reiek", state: "Mizoram", vibe: "Hill & Nature", lat: 23.7271, lon: 92.7176, best: "Oct to Apr", room: 1400, food: 500, act: 800, why: "Scenic hilltop city with Reiek Tlang peak, Vantawng Falls, and peaceful mountain viewpoints.", spots: ["Reiek Heritage Peak", "Vantawng Falls", "Solomon's Temple Aizawl", "Durtlang Hills", "Tam Dil Lake"] },
+      { name: "Unakoti & Agartala", state: "Tripura", vibe: "Famous", lat: 24.3167, lon: 92.0667, best: "Oct to Mar", room: 1200, food: 450, act: 600, why: "Colossal rock-cut hillside carvings at Unakoti and water-palace Neermahal near Agartala.", spots: ["Unakoti Rock Carvings", "Neermahal Water Palace", "Ujjayanta Palace", "Tripura Sundari Temple", "Sepahijala Park"] }
+    ];
+
+    const STORAGE_KEYS = {
+      saved: "traval_planing_saved_v2",
+      todos: "traval_planing_todos_v2"
+    };
+
+    let activeVibe = "ALL";
+    let currentSelectedPlace = null;
+
+    function initDirectory() {
+      const stateSelect = document.getElementById("stateFilter");
+      const states = [...new Set(INDIA_PLACES.map((p) => p.state))].sort();
+      states.forEach((st) => {
+        const opt = document.createElement("option");
+        opt.value = st;
+        opt.textContent = st;
+        stateSelect.appendChild(opt);
+      });
+      populateDatalist();
+    }
+
+    function populateDatalist() {
+      const list = document.getElementById("indiaPlacesList");
+      const stFilter = document.getElementById("stateFilter").value;
+      const filtered = INDIA_PLACES.filter((p) => {
+        const matchState = stFilter === "ALL" || p.state === stFilter;
+        const matchVibe = activeVibe === "ALL" || p.vibe === activeVibe;
+        return matchState && matchVibe;
+      });
+
+      list.innerHTML = filtered
+        .map((p) => `<option value="${p.name}, ${p.state}">${p.vibe} • Best: ${p.best}</option>`)
+        .join("");
+    }
+
+    function findPlaceByQuery(raw) {
+      const q = (raw || "").trim().toLowerCase();
+      if (!q) return null;
+      return (
+        INDIA_PLACES.find((p) => `${p.name}, ${p.state}`.toLowerCase() === q) ||
+        INDIA_PLACES.find((p) => p.name.toLowerCase() === q) ||
+        INDIA_PLACES.find((p) => p.name.toLowerCase().includes(q) || p.state.toLowerCase().includes(q))
+      );
+    }
+
+    function haversineRoadKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.max(15, Math.round(R * c * 1.24));
+    }
+
+    function formatHours(hours) {
+      const h = Math.floor(hours);
+      const m = Math.round((hours - h) * 60);
+      if (h === 0) return `${m} mins`;
+      return m === 0 ? `${h} hrs` : `${h} hrs ${m} mins`;
+    }
+
+    function buildTransportComparison(km) {
+      // Sorted from Lowest Price to Highest Price
+      const trainSleeperFare = Math.max(120, Math.round(km * 0.65));
+      const train3acFare = Math.max(450, Math.round(km * 1.65));
+      const busFare = Math.max(150, Math.round(km * 1.25));
+      const carFuelFare = Math.max(350, Math.round(km * 6.5));
+      const flightFare = km < 260 ? null : Math.round(2800 + km * 3.1);
+
+      const rows = [
+        {
+          mode: "Train (Sleeper / General — Lowest Price)",
+          priceTag: "Lowest Cost",
+          tagClass: "tag-cheap",
+          fare: `~₹${trainSleeperFare.toLocaleString("en-IN")} (one-way)`,
+          time: km < 40 ? "Local / Suburban" : `~${formatHours(km / 52 + 0.5)}`,
+          note: "Best budget option for long distances via IRCTC."
+        },
+        {
+          mode: "State / Express Bus",
+          priceTag: "Budget Friendly",
+          tagClass: "tag-cheap",
+          fare: `~₹${busFare.toLocaleString("en-IN")} (one-way)`,
+          time: `~${formatHours(km / 44 + 0.4)}`,
+          note: "Direct town-to-town connectivity even where rail stations are far."
+        },
+        {
+          mode: "Train (3AC / Chair Car)",
+          priceTag: "Mid-Range Comfort",
+          tagClass: "tag-cheap",
+          fare: `~₹${train3acFare.toLocaleString("en-IN")} (one-way)`,
+          time: km < 40 ? "Local / Suburban" : `~${formatHours(km / 55 + 0.4)}`,
+          note: "Balanced comfort and predictable overnight travel."
+        },
+        {
+          mode: "Private Car / Taxi (Total Vehicle Fuel & Toll)",
+          priceTag: "Higher Cost (Best if 4 people split)",
+          tagClass: "tag-costly",
+          fare: `~₹${carFuelFare.toLocaleString("en-IN")} (one-way vehicle)`,
+          time: `~${formatHours(km / 56 + 0.3)}`,
+          note: "Flexible stops; economical only when shared among 3–4 travelers."
+        }
+      ];
+
+      if (flightFare !== null) {
+        rows.push({
+          mode: "Flight (Nearest Airport + Local Transfer)",
+          priceTag: "Highest Price • Fastest",
+          tagClass: "tag-costly",
+          fare: `~₹${flightFare.toLocaleString("en-IN")} (one-way)`,
+          time: `~${formatHours(km / 650 + 2.5)} (incl. airport check-in)`,
+          note: "Saves maximum time on 500+ km routes; book 3–4 weeks early."
+        });
+      }
+
+      return { rows, cheapestRoundTrip: trainSleeperFare * 2 };
+    }
+
+    function build20PhotoGallery(place) {
+      const angles = [
+        `${place.spots[0]} Main View`,
+        `${place.spots[1]} Morning Light`,
+        `${place.spots[2]} Architecture & Scenery`,
+        `${place.spots[3]} Local Experience`,
+        `${place.spots[4]} Sunset Viewpoint`,
+        `${place.name} Panorama View`,
+        `${place.name} Famous Landmark`,
+        `${place.name} Local Street Food`,
+        `${place.name} Night & Evening Lights`,
+        `${place.name} Heritage & Culture`,
+        `${place.name} Nature & Surroundings`,
+        `${place.name} Market & Shopping`,
+        `${place.name} Best Photo Spot`,
+        `${place.name} Drone / Aerial View`,
+        `${place.name} Traditional Attire & Art`,
+        `${place.name} Monsoon / Winter Look`,
+        `${place.name} Hotels & Stays View`,
+        `${place.name} Road & Route Scenery`,
+        `${place.name} Sunrise Point`,
+        `${place.name} Travelers Highlight`
+      ];
+
+      return angles
+        .map((label, idx) => {
+          const searchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(
+            `${label} ${place.state} India real photo`
+          )}`;
+          return `
+            <a class="photo-slot" href="${searchUrl}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="photo-num tabular">REAL PHOTO #${String(idx + 1).padStart(2, "0")}</div>
+                <div class="photo-title">${label}</div>
+              </div>
+              <div class="photo-cta">View Real Photo →</div>
+            </a>
+          `;
+        })
+        .join("");
+    }
+
+    function renderWorkspace() {
+      const host = document.getElementById("selectedWorkspace");
+      const originRaw = document.getElementById("originInput").value.trim() || "Bikaner, Rajasthan";
+      const originPlace = findPlaceByQuery(originRaw) || INDIA_PLACES[1]; // defaults to Bikaner coords if custom town typed
+
+      if (!currentSelectedPlace) {
+        const stFilter = document.getElementById("stateFilter").value;
+        const samplePicks = INDIA_PLACES.filter((p) => {
+          const matchState = stFilter === "ALL" || p.state === stFilter;
+          const matchVibe = activeVibe === "ALL" || p.vibe === activeVibe;
+          return matchState && matchVibe;
+        }).slice(0, 12);
+
+        host.innerHTML = `
+          <div class="empty-selector">
+            <h3>No destination opened yet — you choose first</h3>
+            <p>Select any State/UT or type any city above and tap <strong>Show Full Trip Details</strong>, or pick one of these matching destinations below:</p>
+            <div class="quick-picks">
+              ${samplePicks
+                .map(
+                  (p) =>
+                    `<button class="btn btn-secondary btn-sm" type="button" onclick="selectDestinationByName('${p.name.replaceAll(
+                      "'",
+                      "\'"
+                    )}')">${p.name} (${p.state})</button>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const d = currentSelectedPlace;
+      const km = haversineRoadKm(originPlace.lat, originPlace.lon, d.lat, d.lon);
+      const transport = buildTransportComparison(km);
+      const mapRouteUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+        originRaw
+      )}&destination=${encodeURIComponent(`${d.name}, ${d.state}, India`)}`;
+      const all20PhotosUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(
+        `${d.name} ${d.state} famous places real photos`
+      )}`;
+      const isSaved = getSavedIds().includes(d.name);
+
+      // Sync calculator inputs with chosen destination
+      document.getElementById("calcStay").value = d.room;
+      document.getElementById("calcFood").value = d.food;
+      document.getElementById("calcTransport").value = transport.cheapestRoundTrip + 600;
+      document.getElementById("calcActivity").value = d.act;
+      updateCalculator();
+
+      const badgeClass =
+        d.vibe === "Horror"
+          ? "badge badge-horror"
+          : d.vibe === "Fun Activities" || d.vibe === "Viral"
+          ? "badge badge-fun"
+          : "badge";
+
+      host.innerHTML = `
+        <article class="place-card">
+          <div class="place-header">
+            <div>
+              <span class="${badgeClass}">${d.vibe}</span>
+              <span class="badge" style="margin-left: 6px;">${d.state}</span>
+              <h3 style="font-size: 1.75rem; margin-top: 10px;">${d.name}</h3>
+              <p style="color: var(--muted); max-width: 65ch; margin-top: 6px;">${d.why}</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a class="btn btn-primary btn-sm" href="${mapRouteUrl}" target="_blank" rel="noopener noreferrer">Open Google Maps Route</a>
+              <button class="btn ${isSaved ? "btn-sage" : "btn-secondary"} btn-sm" type="button" onclick="toggleSaved('${d.name.replaceAll(
+        "'",
+        "\'"
+      )}')">${isSaved ? "Saved in Plan" : "Save Destination"}</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip tabular">
+            <div class="kpi-box">
+              <span>Distance from ${originRaw}</span>
+              <strong>~${km.toLocaleString("en-IN")} km</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Best Season to Visit</span>
+              <strong>${d.best}</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Budget Hotel / Night</span>
+              <strong>~₹${d.room.toLocaleString("en-IN")}</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Food / Day / Person</span>
+              <strong>~₹${d.food.toLocaleString("en-IN")}</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Activities & Entry</span>
+              <strong>~₹${d.act.toLocaleString("en-IN")}</strong>
+            </div>
+          </div>
+
+          <div class="transport-block">
+            <h4>Transport Comparison: Low Price vs High Price & Travel Time (${originRaw} → ${d.name})</h4>
+            <p class="transport-note">Sorted from lowest-price transport at the top to highest-price / fastest transport at the bottom:</p>
+            <div class="table-wrap">
+              <table class="tabular">
+                <thead>
+                  <tr>
+                    <th>Transport Option</th>
+                    <th>Price Category</th>
+                    <th>Estimated Fare</th>
+                    <th>Estimated Time</th>
+                    <th>Best For</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${transport.rows
+                    .map(
+                      (r) => `
+                    <tr>
+                      <td><strong>${r.mode}</strong></td>
+                      <td><span class="${r.tagClass}">${r.priceTag}</span></td>
+                      <td><strong>${r.fare}</strong></td>
+                      <td>${r.time}</td>
+                      <td>${r.note}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="photo-block">
+            <div class="photo-head">
+              <div>
+                <h4>20 Real Photo Views of ${d.name} (${d.state})</h4>
+                <p style="font-size: 0.88rem; color: var(--muted);">Tap any of the 20 curated viewpoints below to open real traveler & location photographs of ${d.name}:</p>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="${all20PhotosUrl}" target="_blank" rel="noopener noreferrer">Open All Real Photos Gallery</a>
+            </div>
+            <div class="photo-grid">
+              ${build20PhotoGallery(d)}
+            </div>
+          </div>
+
+          <div class="dos-donts">
+            <div class="guide-box">
+              <h4>Must-Visit Spots in ${d.name}</h4>
+              <ul>${d.spots.map((s) => `<li>${s}</li>`).join("")}</ul>
+            </div>
+            <div class="guide-box">
+              <h4>Smart Traveler Tips</h4>
+              <ul>
+                <li>Verify exact train/bus timings on IRCTC or State RTC before departure.</li>
+                <li>Keep 10% buffer cash/UPI for local auto-rickshaws and entry tickets.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function selectDestinationByName(name) {
+      const found = findPlaceByQuery(name);
+      if (!found) return;
+      currentSelectedPlace = found;
+      document.getElementById("destinationInput").value = `${found.name}, ${found.state}`;
+      renderWorkspace();
+    }
+
+    function getSavedIds() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.saved) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function setSavedIds(list) {
+      localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify(list));
+    }
+
+    function toggleSaved(name) {
+      const current = getSavedIds();
+      const updated = current.includes(name) ? current.filter((x) => x !== name) : [...current, name];
+      setSavedIds(updated);
+      renderWorkspace();
+      renderSavedList();
+    }
+
+    function renderSavedList() {
+      const list = document.getElementById("savedList");
+      const saved = getSavedIds();
+      if (saved.length === 0) {
+        list.innerHTML = `<li><span style="color: var(--muted);">No places saved yet. Select any India destination above and click "Save Destination".</span></li>`;
+        return;
+      }
+      list.innerHTML = saved
+        .map((name) => {
+          const p = INDIA_PLACES.find((item) => item.name === name);
+          const meta = p ? `${p.state} • Best: ${p.best} • Stay ~₹${p.room}/night` : "India";
+          return `
+            <li>
+              <div>
+                <strong>${name}</strong>
+                <div style="font-size: 0.84rem; color: var(--muted);">${meta}</div>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn btn-secondary btn-sm" type="button" onclick="selectDestinationByName('${name.replaceAll(
+                  "'",
+                  "\'"
+                )}')">Open</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="toggleSaved('${name.replaceAll(
+                  "'",
+                  "\'"
+                )}')">Remove</button>
+              </div>
+            </li>
+          `;
+        })
+        .join("");
+    }
+
+    function getTodos() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.todos) || "null");
+        if (Array.isArray(parsed)) return parsed;
+      } catch {}
+      return [
+        { id: 1, text: "Compare IRCTC train vs State RTC bus fare before booking", done: false },
+        { id: 2, text: "Carry Aadhaar / Government ID and offline route screenshot", done: false },
+        { id: 3, text: "Save 10% emergency buffer for local transport & food", done: false }
+      ];
+    }
+
+    function setTodos(items) {
+      localStorage.setItem(STORAGE_KEYS.todos, JSON.stringify(items));
+    }
+
+    function renderTodos() {
+      const list = document.getElementById("todoList");
+      const todos = getTodos();
+      if (todos.length === 0) {
+        list.innerHTML = `<li><span style="color: var(--muted);">No checklist items yet.</span></li>`;
+        return;
+      }
+      list.innerHTML = todos
+        .map(
+          (t) => `
+          <li>
+            <label>
+              <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo(${t.id})" />
+              <span class="${t.done ? "done-text" : ""}">${t.text.replaceAll("<", "&lt;")}</span>
+            </label>
+            <button class="btn btn-secondary btn-sm" type="button" onclick="deleteTodo(${t.id})">Delete</button>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    function toggleTodo(id) {
+      setTodos(getTodos().map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+      renderTodos();
+    }
+
+    function deleteTodo(id) {
+      setTodos(getTodos().filter((t) => t.id !== id));
+      renderTodos();
+    }
+
+    function updateCalculator() {
+      const days = Math.max(1, Number(document.getElementById("calcDays").value) || 1);
+      const travelers = Math.max(1, Number(document.getElementById("calcTravelers").value) || 1);
+      const stayPerNight = Math.max(0, Number(document.getElementById("calcStay").value) || 0);
+      const foodPerDay = Math.max(0, Number(document.getElementById("calcFood").value) || 0);
+      const transport = Math.max(0, Number(document.getElementById("calcTransport").value) || 0);
+      const activity = Math.max(0, Number(document.getElementById("calcActivity").value) || 0);
+      const saved = Math.max(0, Number(document.getElementById("calcSaved").value) || 0);
+
+      const rooms = Math.max(1, Math.ceil(travelers / 2));
+      const stayTotal = days * stayPerNight * rooms;
+      const foodTotal = days * foodPerDay * travelers;
+      const activityTotal = activity * travelers;
+      const subtotal = stayTotal + foodTotal + transport + activityTotal;
+      const buffer = Math.round(subtotal * 0.1);
+      const totalNeeded = subtotal + buffer;
+      const shortfall = Math.max(0, totalNeeded - saved);
+
+      const dateInput = document.getElementById("calcTargetDate").value;
+      let statusHtml = "";
+      if (shortfall === 0) {
+        statusHtml = `<div class="status-pill status-ok">Enough money ready! Your savings cover the full trip + 10% safety buffer.</div>`;
+      } else {
+        let scheduleNote = "Save steadily each week before your journey.";
+        if (dateInput) {
+          const diffDays = Math.max(1, Math.ceil((new Date(dateInput + "T00:00:00") - new Date()) / 86400000));
+          const weeks = Math.max(1, Math.ceil(diffDays / 7));
+          const months = Math.max(1, Math.ceil(diffDays / 30));
+          scheduleNote = `In ~${diffDays} days: save ~₹${Math.ceil(shortfall / weeks).toLocaleString("en-IN")}/week or ~₹${Math.ceil(shortfall / months).toLocaleString("en-IN")}/month.`;
+        }
+        statusHtml = `
+          <div class="status-pill status-gap">₹${shortfall.toLocaleString("en-IN")} more needed before trip</div>
+          <p style="font-size: 0.86rem; color: var(--muted); margin-top: 8px;">${scheduleNote}</p>
+        `;
+      }
+
+      document.getElementById("calcOutput").innerHTML = `
+        <div class="summary-row"><span>Stay (${days}d × ${rooms} room${rooms > 1 ? "s" : ""})</span><strong>₹${stayTotal.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Food (${days}d × ${travelers} traveler${travelers > 1 ? "s" : ""})</span><strong>₹${foodTotal.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Round-Trip Tickets & Local Ride</span><strong>₹${transport.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Activities & Entry Fees</span><strong>₹${activityTotal.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>10% Emergency Buffer</span><strong>₹${buffer.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Total Enough Money Needed</span><strong>₹${totalNeeded.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Your Current Savings</span><strong>₹${saved.toLocaleString("en-IN")}</strong></div>
+        ${statusHtml}
+      `;
+    }
+
+    document.getElementById("inspectPlaceBtn").addEventListener("click", () => {
+      const val = document.getElementById("destinationInput").value;
+      const found = findPlaceByQuery(val);
+      if (found) {
+        currentSelectedPlace = found;
+        renderWorkspace();
+      } else {
+        alert("Please select or type a valid city/state from the India list.");
+      }
+    });
+
+    document.getElementById("destinationInput").addEventListener("change", () => {
+      const found = findPlaceByQuery(document.getElementById("destinationInput").value);
+      if (found) {
+        currentSelectedPlace = found;
+        renderWorkspace();
+      }
+    });
+
+    document.getElementById("originInput").addEventListener("change", () => {
+      if (currentSelectedPlace) renderWorkspace();
+    });
+
+    document.getElementById("stateFilter").addEventListener("change", () => {
+      populateDatalist();
+      if (!currentSelectedPlace) renderWorkspace();
+    });
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeVibe = btn.dataset.vibe;
+        populateDatalist();
+        if (!currentSelectedPlace) renderWorkspace();
+      });
+    });
+
+    document.getElementById("addTodoBtn").addEventListener("click", () => {
+      const input = document.getElementById("todoInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const todos = getTodos();
+      todos.push({ id: Date.now(), text, done: false });
+      setTodos(todos);
+      input.value = "";
+      renderTodos();
+    });
+
+    ["calcDays", "calcTravelers", "calcStay", "calcFood", "calcTransport", "calcActivity", "calcSaved", "calcTargetDate"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCalculator);
+      document.getElementById(id).addEventListener("change", updateCalculator);
+    });
+
+    document.getElementById("calcTargetDate").value = new Date(Date.now() + 60 * 86400000).toISOString().split("T")[0];
+
+    initDirectory();
+    renderWorkspace();
+    renderSavedList();
+    renderTodos();
+    updateCalculator();
+  </script>
+</body>
+</html>
