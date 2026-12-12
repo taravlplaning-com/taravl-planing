@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Planning — All-India Travel, Budget & Trip Notebook</title>
+  <style>
+    :root {
+      --navy-deep: #0b192c;
+      --teal-primary: #0f766e;
+      --teal-light: #14b8a6;
+      --gold-accent: #f59e0b;
+      --gold-hover: #d97706;
+      --bg-light: #f1f5f9;
+      --white: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+
+    /* Single Intro Overlay (Plays Once Only, No Replay Button) */
+    #welcomeOverlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at center, #132a4a 0%, #071120 100%);
+      display: flex; align-items: center; justify-content: center; padding: 1.2rem;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #welcomeOverlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+    .intro-card {
+      position: relative; z-index: 2; max-width: 530px; width: 100%;
+      background: rgba(15, 29, 50, 0.92); backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 158, 11, 0.42); border-radius: 20px;
+      padding: 2rem 1.6rem; text-align: center; color: var(--white);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+    }
+    .intro-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--gold-accent); background: rgba(245, 158, 11, 0.14);
+      padding: 0.35rem 0.9rem; border-radius: 50px; margin-bottom: 1rem;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .intro-title {
+      font-size: 1.65rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.8rem;
+      background: linear-gradient(90deg, #ffffff, #fde68a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .video-caption-box {
+      min-height: 4.5rem; display: flex; align-items: center; justify-content: center;
+      margin: 0.8rem 0 1.2rem; padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.06); border-radius: 12px;
+      border-left: 3px solid var(--teal-light);
+    }
+    #animatedSubtitle { font-size: 0.98rem; color: #e2e8f0; }
+    .progress-bar-wrap {
+      width: 100%; height: 5px; background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px; overflow: hidden; margin-bottom: 1.3rem;
+    }
+    #introProgress {
+      width: 0%; height: 100%;
+      background: linear-gradient(90deg, var(--teal-light), var(--gold-accent));
+      transition: width 0.2s linear;
+    }
+    .intro-btns { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      padding: 0.75rem 1.4rem; border: none; border-radius: 10px; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-accent), #ea580c); color: var(--white); }
+    .btn-gold:hover { background: linear-gradient(135deg, var(--gold-hover), #c2410c); }
+    .btn-teal { background: var(--teal-primary); color: var(--white); }
+    .btn-teal:hover { background: #0d9488; }
+    .btn-outline { background: transparent; color: var(--navy-deep); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--teal-primary); color: var(--teal-primary); }
+    .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.84rem; border-radius: 8px; }
+    .auto-note { margin-top: 1rem; font-size: 0.82rem; color: #94a3b8; }
+
+    /* Header & Hero */
+    header {
+      background: var(--navy-deep); color: var(--white); padding: 1rem 1.5rem;
+      position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold-accent);
+    }
+    .nav-wrap {
+      max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 0.8rem;
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; color: var(--gold-accent); }
+    .brand span { display: block; font-size: 0.78rem; font-weight: 400; color: #cbd5e1; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    nav a { color: var(--white); text-decoration: none; margin-left: 1rem; font-size: 0.92rem; font-weight: 600; }
+    nav a:hover { color: var(--gold-accent); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--teal-primary) 100%);
+      color: var(--white); padding: 3rem 1.5rem; text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.2rem); margin-bottom: 0.7rem; }
+    .hero p { max-width: 660px; margin: 0 auto 1.4rem; color: #e2e8f0; }
+
+    /* Sections & Forms */
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1.8rem; }
+    section.card {
+      background: var(--white); border-radius: 14px; padding: 1.7rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); border-top: 4px solid var(--teal-primary);
+    }
+    h2 { color: var(--navy-deep); font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .subtitle { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.3rem; }
+
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem; margin-bottom: 1rem;
+    }
+    .budget-layout {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; align-items: start;
+    }
+    .field-group { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--navy-deep); }
+    input, select, textarea {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; background: #f8fafc; color: var(--text-dark);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal-primary); background: var(--white); }
+
+    .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; }
+    .check-item {
+      display: flex; align-items: center; gap: 0.5rem; background: #f1f5f9;
+      padding: 0.6rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .check-item input { width: auto; accent-color: var(--teal-primary); }
+
+    .explore-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem; margin-top: 1.2rem;
+    }
+    .info-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+    }
+    .info-card h4 { color: var(--navy-deep); margin-bottom: 0.45rem; font-size: 1rem; }
+    .info-card ul { padding-left: 1.1rem; font-size: 0.9rem; }
+
+    /* Budget & Tables */
+    .summary-box {
+      background: #f8fafc; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 1.3rem;
+    }
+    .summary-title {
+      font-size: 1.05rem; font-weight: 800; color: var(--navy-deep);
+      margin-bottom: 0.7rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--teal-primary);
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border); font-size: 0.94rem; gap: 0.8rem;
+    }
+    .summary-row.total {
+      font-size: 1.15rem; font-weight: 800; color: var(--teal-primary);
+      border-bottom: none; padding-top: 0.85rem;
+    }
+    .alert-need {
+      margin-top: 0.9rem; padding: 0.85rem 1rem; border-radius: 8px;
+      background: #fef3c7; color: #92400e; font-weight: 700; font-size: 0.94rem;
+    }
+    .alert-ready { background: #dcfce7; color: #166534; }
+
+    .table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 680px; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--navy-deep); color: var(--white); }
+    tr:nth-child(even) { background: #f8fafc; }
+
+    /* Notebook */
+    .note-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.9rem; }
+    .note-card {
+      background: #f8fafc; padding: 1rem; border-radius: 8px; margin-top: 0.8rem;
+      border-left: 4px solid var(--gold-accent); display: flex;
+      justify-content: space-between; align-items: flex-start; gap: 1rem;
+    }
+    .note-body { white-space: pre-line; font-size: 0.88rem; color: var(--text-muted); margin-top: 0.35rem; }
+    .delete-btn {
+      background: #dc2626; color: var(--white); border: none; padding: 0.35rem 0.75rem;
+      border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: 600; flex-shrink: 0;
+    }
+
+    footer {
+      background: var(--navy-deep); color: #cbd5e1; text-align: center;
+      padding: 2rem 1rem; margin-top: 2rem; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Single Intro Overlay (Plays Once Only, No Replay Button) -->
+  <div id="welcomeOverlay">
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-card">
+      <div class="intro-badge">Travel Planning • Welcome Intro (Plays Once)</div>
+      <h1 class="intro-title">Hello and Welcome to Travel Planning!</h1>
+      <div class="video-caption-box">
+        <p id="animatedSubtitle">Whether this is your first visit or you're returning, everything here is crafted with you in mind.</p>
+      </div>
+      <div class="progress-bar-wrap"><div id="introProgress"></div></div>
+      <div class="intro-btns">
+        <button type="button" class="btn btn-gold" onclick="enterWebsite()">Get Started →</button>
+        <button type="button" class="btn btn-teal" onclick="playWelcomeVoice()">🔊 Play with Voice</button>
+      </div>
+      <p class="auto-note" id="autoStatus">Opening front page automatically in 8s...</p>
+    </div>
+  </div>
+
+  <!-- 2. Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        Travel Planning
+        <span>Created by Gajender Singh Bhadercha</span>
+      </div>
+      <nav>
+        <a href="#explore">Explore</a>
+        <a href="#budget">Budget</a>
+        <a href="#notebook">Notebook</a>
+        <a href="#tickets">Tickets</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3. Hero Banner -->
+  <section class="hero">
+    <h1>Plan Your All-India Journey with Zero Guesswork</h1>
+    <p>Calculate exact day-by-day travel expenses, save your personal trip notes, and find the lowest ticket prices across India.</p>
+    <div class="intro-btns">
+      <a href="#explore" class="btn btn-gold">Start Exploring India</a>
+      <a href="#budget" class="btn btn-teal">Open Day-by-Day Budget</a>
+    </div>
+  </section>
+
+  <main>
+    <!-- 4. Destination & Exploration -->
+    <section class="card" id="explore">
+      <h2>1. Choose Destination & Select What You Want to Explore</h2>
+      <p class="subtitle">Choose your starting city, destination across India, and focus areas for your trip.</p>
+
+      <div class="grid-3">
+        <div class="field-group">
+          <label for="fromCity">Starting City / Village (From)</label>
+          <input type="text" id="fromCity" list="indiaCities" value="Bikaner, Rajasthan" oninput="updateExplore()" />
+        </div>
+        <div class="field-group">
+          <label for="toCity">Destination (To — All India)</label>
+          <input type="text" id="toCity" list="indiaCities" value="Jaipur, Rajasthan" placeholder="e.g., Jaipur, Manali, Varanasi, Goa" oninput="updateExplore()" />
+        </div>
+        <div class="field-group">
+          <label for="vibe">Trip Vibe</label>
+          <select id="vibe" onchange="updateExplore()">
+            <option>All Categories</option>
+            <option>Famous & Heritage</option>
+            <option>Hill & Nature</option>
+            <option>Spiritual</option>
+            <option>Adventure & Fun</option>
+          </select>
+        </div>
+      </div>
+
+      <datalist id="indiaCities"></datalist>
+
+      <div class="checkbox-grid" id="exploreBoxes">
+        <label class="check-item"><input type="checkbox" value="distance" checked onchange="updateExplore()" /> Distance (km) & Cost Overview</label>
+        <label class="check-item"><input type="checkbox" value="transport" checked onchange="updateExplore()" /> Low vs High Transport Options</label>
+        <label class="check-item"><input type="checkbox" value="spots" checked onchange="updateExplore()" /> Must-Visit Spots & Landmarks</label>
+        <label class="check-item"><input type="checkbox" value="photos" checked onchange="updateExplore()" /> 20 Real Photo Viewpoints</label>
+        <label class="check-item"><input type="checkbox" value="food" onchange="updateExplore()" /> Local Street Food & Culture</label>
+        <label class="check-item"><input type="checkbox" value="adventure" onchange="updateExplore()" /> Adventure, Rides & Night Views</label>
+        <label class="check-item"><input type="checkbox" value="tips" checked onchange="updateExplore()" /> Money-Saving & Safety Tips</label>
+      </div>
+
+      <div id="exploreCards" class="explore-grid"></div>
+    </section>
+
+    <!-- 5. Day-by-Day Budget -->
+    <section class="card" id="budget">
+      <h2>2. Day-by-Day Calculation & Zero-Gap Budget</h2>
+      <p class="subtitle">Automatic breakdown of hotel nights, food, outbound & return tickets, local travel, and safety reserve.</p>
+
+      <div class="budget-layout">
+        <div class="grid-3" style="margin-bottom:0;">
+          <div class="field-group">
+            <label for="days">Total Days</label>
+            <input type="number" id="days" value="4" min="1" max="30" oninput="calculateBudget()" />
+          </div>
+          <div class="field-group">
+            <label for="travelers">Number of Travelers</label>
+            <input type="number" id="travelers" value="1" min="1" max="20" oninput="calculateBudget()" />
+          </div>
+          <div class="field-group">
+            <label for="roomRate">Room Rate / Night (₹)</label>
+            <input type="number" id="roomRate" value="1100" min="0" step="50" oninput="calculateBudget()" />
+          </div>
+          <div class="field-group">
+            <label for="foodRate">Food / Day / Person (₹)</label>
+            <input type="number" id="foodRate" value="450" min="0" step="50" oninput="calculateBudget()" />
+          </div>
+          <div class="field-group">
+            <label for="ticketRate">Round-Trip Ticket / Person (₹)</label>
+            <input type="number" id="ticketRate" value="1200" min="0" step="50" oninput="calculateBudget()" />
+          </div>
+          <div class="field-group">
+            <label for="localRate">Local Travel Total (₹)</label>
+            <input type="number" id="localRate" value="600" min="0" step="50" oninput="calculateBudget()" />
+          </div>
+          <div class="field-group">
+            <label for="activityRate">Activities & Entry / Person (₹)</label>
+            <input type="number" id="activityRate" value="700" min="0" step="50" oninput="calculateBudget()" />
+          </div>
+          <div class="field-group">
+            <label for="bufferPct">Safety Reserve (%)</label>
+            <input type="number" id="bufferPct" value="15" min="0" max="100" step="5" oninput="calculateBudget()" />
+          </div>
+          <div class="field-group">
+            <label for="savedAmount">Current Savings (₹)</label>
+            <input type="number" id="savedAmount" value="3000" min="0" step="100" oninput="calculateBudget()" />
+          </div>
+        </div>
+
+        <div class="summary-box" id="summaryBox"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Ticket</th>
+              <th>Hotel Stay</th>
+              <th>Food & Water</th>
+              <th>Local & Entry</th>
+              <th>Safety Reserve</th>
+              <th>Day Total</th>
+              <th>Cumulative</th>
+            </tr>
+          </thead>
+          <tbody id="dayTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Personal Trip Notebook -->
+    <section class="card" id="notebook">
+      <h2>3. Personal Trip Notebook</h2>
+      <p class="subtitle">Save personal notes, insert your day-by-day plan, or download your notebook as a text file.</p>
+
+      <div class="budget-layout">
+        <div>
+          <div class="field-group">
+            <label for="noteTitle">Note Title</label>
+            <input type="text" id="noteTitle" placeholder="e.g., Bikaner to Jaipur 4-Day Plan" />
+          </div>
+          <div class="field-group">
+            <label for="noteBody">Trip Notes</label>
+            <textarea id="noteBody" rows="6" placeholder="Write train/bus timing, hotel details, or checklist..."></textarea>
+          </div>
+          <div class="note-actions">
+            <button type="button" class="btn btn-gold btn-sm" onclick="saveNote()">Save Note</button>
+            <button type="button" class="btn btn-teal btn-sm" onclick="insertPlanNote()">Insert Day-by-Day Plan</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadNotes()">Download .TXT</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Saved Notes</label>
+          <div id="notesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Tickets -->
+    <section class="card" id="tickets">
+      <h2>4. Low-Fare Ticket Booking Advisor</h2>
+      <p class="subtitle">Compare booking channels to avoid extra agent fees.</p>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mode</th>
+              <th>Best Booking Channel</th>
+              <th>Saving Tip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Trains</strong></td>
+              <td>IRCTC Official Website / Rail Connect App</td>
+              <td>Book Sleeper / 3E / 3AC early; check nearby junction stations if needed.</td>
+            </tr>
+            <tr>
+              <td><strong>Buses</strong></td>
+              <td>State RTC Portals (RSRTC, HRTC, KSRTC, MSRTC)</td>
+              <td>State RTC ordinary/express buses usually cost less than private sleepers.</td>
+            </tr>
+            <tr>
+              <td><strong>Flights</strong></td>
+              <td>Compare prices, then book directly on the airline website</td>
+              <td>Mid-week travel and advance booking help avoid fare spikes.</td>
+            </tr>
+            <tr>
+              <td><strong>Hotels</strong></td>
+              <td>Compare online, then call hotel desk directly for multi-night stays</td>
+              <td>Direct booking often gives cleaner rooms or small discounts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. About -->
+    <section class="card" id="about">
+      <h2>About the Creator</h2>
+      <p class="subtitle">Built from real travel planning experience.</p>
+      <p>
+        I am an 18-year-old creator, and <strong>Travel Planning</strong> is my project to make trip budgeting, route planning, and note-taking clear and stress-free across India.
+      </p>
+      <p style="margin-top: 0.7rem; font-weight: 700; color: var(--teal-primary);">— Gajender Singh Bhadercha</p>
+    </section>
+  </main>
+
+  <footer>
+    Travel Planning • Created by Gajender Singh Bhadercha • Single Intro (Plays Once) • Day-by-Day Budget & Notebook
+  </footer>
+
+  <script>
+    const PLACES = [
+      { name: "Pugal, Rajasthan", lat: 28.5105, lon: 72.8012, spots: ["Pugal Desert Dunes", "Canal Viewpoint", "Local Village Heritage"], food: ["Rajasthani Dal Baati", "Mirchi Vada", "Masala Chai"], adventure: ["Desert Sunset Walk", "Rural Sunrise Views"] },
+      { name: "Bikaner, Rajasthan", lat: 28.0229, lon: 73.3119, spots: ["Junagarh Fort", "Rampuria Havelis", "Karni Mata Temple (Deshnoke)"], food: ["Bikaneri Bhujia", "Kachori & Ghevar", "Rajasthani Thali"], adventure: ["Old City Heritage Walk", "Desert Outskirts Sunset"] },
+      { name: "Jaipur, Rajasthan", lat: 26.9124, lon: 75.7873, spots: ["Amber Fort", "Hawa Mahal", "Nahargarh Fort", "City Palace"], food: ["Pyaaz Kachori", "Lassi", "Dal Baati Churma"], adventure: ["Nahargarh Sunset Viewpoint", "Bazaar Evening Walk"] },
+      { name: "Udaipur, Rajasthan", lat: 24.5854, lon: 73.7125, spots: ["Lake Pichola", "City Palace", "Fateh Sagar Lake"], food: ["Rajasthani Thali", "Kachori", "Lakeside Cafes"], adventure: ["Boat Ride on Lake Pichola", "Monsoon Palace Sunset"] },
+      { name: "New Delhi, Delhi", lat: 28.6139, lon: 77.2090, spots: ["India Gate", "Qutub Minar", "Humayun's Tomb", "Lotus Temple"], food: ["Paranthe Wali Gali", "Chole Bhature", "Dahi Bhalla"], adventure: ["Delhi Metro Sightseeing Hop", "Evening India Gate Walk"] },
+      { name: "Manali, Himachal Pradesh", lat: 32.2432, lon: 77.1892, spots: ["Hadimba Temple", "Solang Valley", "Old Manali"], food: ["Siddu", "Dham", "Momos"], adventure: ["Solang Valley Ropeway/Rides", "Mountain River Walks"] },
+      { name: "Varanasi, Uttar Pradesh", lat: 25.3176, lon: 82.9739, spots: ["Dashashwamedh Ghat", "Assi Ghat", "Kashi Vishwanath Corridor"], food: ["Kachori Sabzi", "Malaiyyo", "Banarasi Paan"], adventure: ["Sunrise Boat Ride", "Evening Ganga Aarti"] },
+      { name: "Goa, Goa", lat: 15.2993, lon: 74.1240, spots: ["Calangute & Baga", "Fort Aguada", "Palolem Beach"], food: ["Goan Fish Curry", "Bebinca", "Coastal Snacks"], adventure: ["Water Sports & Boat Trips", "Coastal Sunset Points"] },
+      { name: "Mumbai, Maharashtra", lat: 19.0760, lon: 72.8777, spots: ["Marine Drive", "Gateway of India", "Juhu Beach"], food: ["Vada Pav", "Pav Bhaji", "Bombay Sandwich"], adventure: ["Marine Drive Night Breeze", "Ferry Ride View"] },
+      { name: "Kochi, Kerala", lat: 9.9312, lon: 76.2673, spots: ["Fort Kochi", "Marine Drive", "Chinese Fishing Nets"], food: ["Appam & Stew", "Kerala Meals", "Fresh Seafood"], adventure: ["Backwater Ferry Ride", "Fort Kochi Sunset Walk"] }
+    ];
+
+    // Single Intro (Plays Once Only, No Replay)
+    const CAPTIONS = [
+      "Whether this is your first visit or you're returning, everything here is crafted with you in mind.",
+      "Plan every day with clear stay, food, ticket, and local expense numbers.",
+      "Save personal trip notes and compare low vs. high transport options across India.",
+      "Let's get started—your trip planner is ready!"
+    ];
+
+    let introDismissed = false;
+    let introRafId = null;
+    const INTRO_MS = 8000;
+
+    function initIntro() {
+      const canvas = document.getElementById("introCanvas");
+      const ctx = canvas.getContext("2d");
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const dots = Array.from({ length: 40 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55
+      }));
+
+      const t0 = performance.now();
+      function step(now) {
+        if (introDismissed) return;
+        const elapsed = now - t0;
+        const pct = Math.min(100, (elapsed / INTRO_MS) * 100);
+        const rem = Math.max(0, Math.ceil((INTRO_MS - elapsed) / 1000));
+
+        document.getElementById("introProgress").style.width = pct + "%";
+        document.getElementById("autoStatus").textContent =
+          rem > 0 ? `Opening front page automatically in ${rem}s (plays once)...` : "Opening front page...";
+
+        const cIdx = Math.min(CAPTIONS.length - 1, Math.floor((elapsed / INTRO_MS) * CAPTIONS.length));
+        document.getElementById("animatedSubtitle").textContent = CAPTIONS[cIdx];
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(253, 230, 138, 0.35)";
+        for (const d of dots) {
+          d.x = (d.x + d.vx + canvas.width) % canvas.width;
+          d.y = (d.y + d.vy + canvas.height) % canvas.height;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (elapsed >= INTRO_MS) {
+          enterWebsite();
+          return;
+        }
+        introRafId = requestAnimationFrame(step);
+      }
+      introRafId = requestAnimationFrame(step);
+    }
+
+    function enterWebsite() {
+      if (introDismissed) return;
+      introDismissed = true;
+      if (introRafId !== null) {
+        cancelAnimationFrame(introRafId);
+        introRafId = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      document.getElementById("welcomeOverlay").classList.add("hidden");
+    }
+
+    function playWelcomeVoice() {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(
+          "Hello and welcome to Travel Planning! Whether this is your first visit or you're returning, everything here is crafted with you in mind. Let's get started!"
+        );
+        window.speechSynthesis.speak(msg);
+      } catch (e) {}
+    }
+
+    function populateCities() {
+      document.getElementById("indiaCities").innerHTML = PLACES.map(p => `<option value="${escapeHtml(p.name)}">`).join("");
+    }
+
+    function findPlace(text) {
+      const q = (text || "").trim().toLowerCase();
+      if (!q) return PLACES[2];
+      return PLACES.find(p => p.name.toLowerCase() === q) || PLACES.find(p => p.name.toLowerCase().includes(q)) || PLACES[2];
+    }
+
+    function calcKm(a, b) {
+      const toRad = d => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(b.lat - a.lat);
+      const dLon = toRad(b.lon - a.lon);
+      const x = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+      return Math.max(15, Math.round(R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)) * 1.24));
+    }
+
+    function updateExplore() {
+      const fromVal = document.getElementById("fromCity").value.trim() || "Bikaner, Rajasthan";
+      const toVal = document.getElementById("toCity").value.trim() || "Jaipur, Rajasthan";
+      const vibe = document.getElementById("vibe").value;
+      const selected = [...document.querySelectorAll("#exploreBoxes input:checked")].map(cb => cb.value);
+
+      const safeFrom = escapeHtml(fromVal);
+      const safeTo = escapeHtml(toVal);
+      const safeVibe = escapeHtml(vibe);
+
+      const origin = findPlace(fromVal);
+      const dest = findPlace(toVal);
+      const km = calcKm(origin, dest);
+      const lowFare = Math.max(120, Math.round(km * 0.75));
+      const highFare = km >= 260 ? Math.round(2800 + km * 3.0) : Math.max(400, Math.round(km * 6.5));
+
+      const cards = [];
+      if (selected.includes("distance")) {
+        cards.push(`<div class="info-card"><h4>Distance & Cost Overview</h4><p style="font-size:0.9rem;"><strong>${safeFrom}</strong> → <strong>${safeTo}</strong><br/>Approx. Distance: <strong>~${km.toLocaleString("en-IN")} km</strong> • ${safeVibe}</p></div>`);
+      }
+      if (selected.includes("transport")) {
+        cards.push(`<div class="info-card"><h4>Low vs High Transport</h4><ul><li><strong>Lowest (Train/Bus):</strong> ~₹${lowFare.toLocaleString("en-IN")} one-way</li><li><strong>Fastest / Private:</strong> ~₹${highFare.toLocaleString("en-IN")} one-way</li></ul></div>`);
+      }
+      if (selected.includes("spots")) {
+        cards.push(`<div class="info-card"><h4>Must-Visit Spots</h4><ul>${dest.spots.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul></div>`);
+      }
+      if (selected.includes("photos")) {
+        const qUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(toVal + " travel photos")}`;
+        cards.push(`<div class="info-card"><h4>20 Real Photo Viewpoints</h4><p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.5rem;">20 curated angles for ${safeTo} (landmarks, streets, sunset, food & stay views).</p><a href="${qUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">View Photos →</a></div>`);
+      }
+      if (selected.includes("food")) {
+        cards.push(`<div class="info-card"><h4>Local Food & Culture</h4><ul>${dest.food.map(f => `<li>${escapeHtml(f)}</li>`).join("")}</ul></div>`);
+      }
+      if (selected.includes("adventure")) {
+        cards.push(`<div class="info-card"><h4>Adventure, Rides & Night Views</h4><ul>${dest.adventure.map(a => `<li>${escapeHtml(a)}</li>`).join("")}</ul></div>`);
+      }
+      if (selected.includes("tips")) {
+        cards.push(`<div class="info-card"><h4>Money-Saving & Safety Tips</h4><ul><li>Keep a 15% safety reserve so local autos and entry fees never fall short.</li><li>Confirm timings on official portals before travel.</li></ul></div>`);
+      }
+
+      document.getElementById("exploreCards").innerHTML =
+        cards.join("") || `<div class="info-card"><p style="color:var(--text-muted);">Check one or more boxes above to display details.</p></div>`;
+    }
+
+    let latestBudgetText = "";
+
+    function readNonNegNumber(id, fallback = 0) {
+      const val = Number(document.getElementById(id).value);
+      if (!Number.isFinite(val) || val < 0) return fallback;
+      return val;
+    }
+
+    function calculateBudget() {
+      const rawDays = Math.floor(readNonNegNumber("days", 4));
+      const days = Math.max(1, Math.min(30, rawDays || 1));
+      const nights = Math.max(0, days - 1);
+
+      const rawTravelers = Math.floor(readNonNegNumber("travelers", 1));
+      const travelers = Math.max(1, Math.min(20, rawTravelers || 1));
+      const rooms = Math.max(1, Math.ceil(travelers / 2));
+
+      const roomRate = readNonNegNumber("roomRate", 0);
+      const foodRate = readNonNegNumber("foodRate", 0);
+      const ticketRate = readNonNegNumber("ticketRate", 0);
+      const localRate = readNonNegNumber("localRate", 0);
+      const activityRate = readNonNegNumber("activityRate", 0);
+      const bufferPct = Math.min(100, readNonNegNumber("bufferPct", 0));
+      const saved = readNonNegNumber("savedAmount", 0);
+
+      const stayTotal = nights * roomRate * rooms;
+      const foodTotal = days * foodRate * travelers;
+      const ticketTotal = ticketRate * travelers;
+      const activityTotal = activityRate * travelers;
+      const baseCost = stayTotal + foodTotal + ticketTotal + localRate + activityTotal;
+      const bufferAmt = Math.round((baseCost * bufferPct) / 100);
+      const grandTotal = baseCost + bufferAmt;
+
+      const needMore = Math.max(0, grandTotal - saved);
+      const extra = Math.max(0, saved - grandTotal);
+
+      const alertHtml = needMore === 0
+        ? `<div class="alert-need alert-ready">Ready! Your savings cover the trip + ${bufferPct}% safety reserve${extra > 0 ? ` (₹${extra.toLocaleString("en-IN")} extra)` : ""}.</div>`
+        : `<div class="alert-need">₹${needMore.toLocaleString("en-IN")} more needed (Exact Target: ₹${grandTotal.toLocaleString("en-IN")}).</div>`;
+
+      document.getElementById("summaryBox").innerHTML = `
+        <div class="summary-title">Exact Trip Budget Summary</div>
+        <div class="summary-row"><span>Hotel Stay (${nights} nights × ${rooms} room × ₹${roomRate.toLocaleString("en-IN")})</span><strong>₹${stayTotal.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Food & Water (${days} days × ${travelers}p × ₹${foodRate.toLocaleString("en-IN")})</span><strong>₹${foodTotal.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Round-Trip Tickets (${travelers}p × ₹${ticketRate.toLocaleString("en-IN")})</span><strong>₹${ticketTotal.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Local Travel</span><strong>₹${localRate.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Activities & Entry (${travelers}p × ₹${activityRate.toLocaleString("en-IN")})</span><strong>₹${activityTotal.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row"><span>Safety Reserve (${bufferPct}%)</span><strong>₹${bufferAmt.toLocaleString("en-IN")}</strong></div>
+        <div class="summary-row total"><span>Exact Total Needed</span><span>₹${grandTotal.toLocaleString("en-IN")}</span></div>
+        <div class="summary-row"><span>Your Savings</span><strong>₹${saved.toLocaleString("en-IN")}</strong></div>
+        ${alertHtml}
+      `;
+
+      const outTicket = Math.round(ticketTotal / 2);
+      const retTicket = ticketTotal - outTicket;
+      const perDayFood = foodRate * travelers;
+      const perDayLocalEntry = Math.round((localRate + activityTotal) / days);
+      const remLocalEntry = (localRate + activityTotal) - perDayLocalEntry * days;
+      const perDayBuf = Math.round(bufferAmt / days);
+      const remBuf = bufferAmt - perDayBuf * days;
+
+      let cumulative = 0;
+      const rows = [];
+      const dayLines = [];
+
+      for (let d = 1; d <= days; d++) {
+        const dTicket = d === 1 ? outTicket : d === days ? retTicket : 0;
+        const dStay = d <= nights ? roomRate * rooms : 0;
+        const dFood = perDayFood;
+        const dLocalEntry = perDayLocalEntry + (d === days ? remLocalEntry : 0);
+        const dBuf = perDayBuf + (d === days ? remBuf : 0);
+        const dTotal = dTicket + dStay + dFood + dLocalEntry + dBuf;
+        cumulative += dTotal;
+
+        rows.push(`
+          <tr>
+            <td><strong>Day ${d}</strong></td>
+            <td>₹${dTicket.toLocaleString("en-IN")}</td>
+            <td>₹${dStay.toLocaleString("en-IN")}</td>
+            <td>₹${dFood.toLocaleString("en-IN")}</td>
+            <td>₹${dLocalEntry.toLocaleString("en-IN")}</td>
+            <td>₹${dBuf.toLocaleString("en-IN")}</td>
+            <td><strong>₹${dTotal.toLocaleString("en-IN")}</strong></td>
+            <td><strong>₹${cumulative.toLocaleString("en-IN")}</strong></td>
+          </tr>
+        `);
+
+        dayLines.push(`Day ${d}: ₹${dTotal.toLocaleString("en-IN")} (Cumulative: ₹${cumulative.toLocaleString("en-IN")})`);
+      }
+
+      document.getElementById("dayTableBody").innerHTML = rows.join("");
+      const fromCity = document.getElementById("fromCity").value.trim() || "Bikaner, Rajasthan";
+      const toCity = document.getElementById("toCity").value.trim() || "Jaipur, Rajasthan";
+      latestBudgetText =
+        `Route: ${fromCity} -> ${toCity}
+` +
+        `Days: ${days} | Travelers: ${travelers} | Total Needed: ₹${grandTotal.toLocaleString("en-IN")}
+
+` +
+        dayLines.join("
+");
+    }
+
+    const NOTES_KEY = "travel_planning_corrected_notes_v1";
+
+    function readNotes() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeNotes(items) {
+      try {
+        localStorage.setItem(NOTES_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function renderNotes() {
+      const el = document.getElementById("notesList");
+      const notes = readNotes();
+      if (!notes.length) {
+        el.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.4rem;">No saved notes yet.</p>`;
+        return;
+      }
+      el.innerHTML = notes
+        .map(n => `
+          <div class="note-card">
+            <div>
+              <strong>${escapeHtml(n.title)}</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(n.date)}</div>
+              <div class="note-body">${escapeHtml(n.body)}</div>
+            </div>
+            <button type="button" class="delete-btn" onclick="deleteNote(${Number(n.id)})">Delete</button>
+          </div>
+        `)
+        .join("");
+    }
+
+    function saveNote() {
+      const titleInput = document.getElementById("noteTitle");
+      const bodyInput = document.getElementById("noteBody");
+      const title = titleInput.value.trim() || "My Trip Plan";
+      const body = bodyInput.value.trim();
+      if (!body) {
+        alert("Please write your trip note first.");
+        return;
+      }
+      const notes = readNotes();
+      notes.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        title,
+        body,
+        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+      });
+      writeNotes(notes);
+      titleInput.value = "";
+      bodyInput.value = "";
+      renderNotes();
+    }
+
+    function deleteNote(id) {
+      writeNotes(readNotes().filter(n => n.id !== id));
+      renderNotes();
+    }
+
+    function insertPlanNote() {
+      calculateBudget();
+      const fromCity = document.getElementById("fromCity").value.trim() || "Bikaner, Rajasthan";
+      const toCity = document.getElementById("toCity").value.trim() || "Jaipur, Rajasthan";
+      document.getElementById("noteTitle").value = `${fromCity} to ${toCity} Plan`;
+      document.getElementById("noteBody").value = latestBudgetText;
+    }
+
+    function downloadNotes() {
+      calculateBudget();
+      const notes = readNotes();
+      const text = notes.length
+        ? notes.map(n => `=== ${n.title} (${n.date}) ===
+${n.body}
+`).join("
+")
+        : latestBudgetText || "Travel Planning Notes
+";
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "travel-planning-notes.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    populateCities();
+    updateExplore();
+    calculateBudget();
+    renderNotes();
+    initIntro();
+  </script>
+</body>
+</html>
