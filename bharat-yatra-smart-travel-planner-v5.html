@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharat Yatra — All-India Smart Travel Planner</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --secondary: #0d9488;
+      --secondary-hover: #0f766e;
+      --accent: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #f97316;
+      --primary-hover: #fb923c;
+      --secondary: #14b8a6;
+      --secondary-hover: #2dd4bf;
+      --accent: #60a5fa;
+      --border: #334155;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button, select, input, textarea {
+      font-size: 0.92rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    button:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-hover);
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-badge.offline {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tabs {
+      max-width: 1320px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1320px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .dashboard-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 0.15rem;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filters-bar input {
+      flex: 1 1 250px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .badge-type {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+    }
+
+    .mini-tag {
+      font-size: 0.73rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .highlights {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .tip-box {
+      font-size: 0.82rem;
+      background: var(--surface-alt);
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--secondary);
+      margin-top: 0.4rem;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-btn {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .link-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      max-width: 980px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .result-box {
+      margin-top: 1.25rem;
+      padding: 1.15rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .notice-banner {
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .note-item, .trip-item, .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .day-card {
+      background: var(--surface-alt);
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      gap: 0.5rem;
+    }
+
+    .checklist-row label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .checklist-row.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chat-box {
+      height: 330px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .msg {
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      max-width: 85%;
+      font-size: 0.92rem;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      header, .tabs, .no-print, .toast {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .panel, .trip-item, .card {
+        box-shadow: none;
+        border: 1px solid #cccccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand">🇮🇳 <span data-i18n="appTitle">Bharat Yatra — All-India Smart Travel Planner</span></div>
+      <div class="nav-actions">
+        <span id="networkStatus" class="status-badge">Online</span>
+        <select id="langSelect" aria-label="Language">
+          <option value="en">English (Offline Ready)</option>
+          <option value="hi">हिन्दी / Hindi (Offline Ready)</option>
+          <option value="more">More Languages (Requires Internet)</option>
+        </select>
+        <button id="themeToggle" type="button">🌙 Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="explore" data-i18n="tabExplore">Explore (28 States & 8 UTs)</button>
+    <button class="tab-btn" data-tab="routes" data-i18n="tabRoutes">Smart Route Planner</button>
+    <button class="tab-btn" data-tab="planner" data-i18n="tabPlanner">Trip & Day Itinerary</button>
+    <button class="tab-btn" data-tab="budget" data-i18n="tabBudget">Smart Budget</button>
+    <button class="tab-btn" data-tab="trips" data-i18n="tabTrips">Saved Trips (<span id="tripCount">0</span>)</button>
+    <button class="tab-btn" data-tab="notes" data-i18n="tabNotes">Travel Notebook</button>
+    <button class="tab-btn" data-tab="bookings" data-i18n="tabBookings">Tickets & Hotels</button>
+    <button class="tab-btn" data-tab="assistant" data-i18n="tabAssistant">Travel Assistant</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD SUMMARY -->
+    <div class="dashboard-strip no-print">
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="statCoverage">India Coverage</div>
+        <div class="stat-value">28 States + 8 UTs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="statTrips">Saved Trips</div>
+        <div class="stat-value" id="dashTripCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="statNotes">Notebook & Checklists</div>
+        <div class="stat-value" id="dashNoteCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="statStorage">Storage Mode</div>
+        <div class="stat-value" style="font-size: 1.1rem; color: var(--secondary);">Local Browser Offline</div>
+      </div>
+    </div>
+
+    <!-- 1. EXPLORE SECTION -->
+    <section id="explore" class="section active">
+      <div class="filters-bar">
+        <input type="text" id="searchInput" placeholder="Search state, UT, capital, monument, beach, mountain..." />
+        <select id="typeFilter">
+          <option value="all">All (28 States + 8 UTs)</option>
+          <option value="State">States Only (28)</option>
+          <option value="UT">Union Territories Only (8)</option>
+        </select>
+        <select id="regionFilter">
+          <option value="all">All Regions</option>
+          <option value="North">North India</option>
+          <option value="South">South India</option>
+          <option value="East">East India</option>
+          <option value="West">West India</option>
+          <option value="Central">Central India</option>
+          <option value="Northeast">Northeast India</option>
+          <option value="Islands">Islands</option>
+        </select>
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Historical">Historical & Heritage</option>
+          <option value="Mountains">Mountains & Hills</option>
+          <option value="Beaches">Beaches & Islands</option>
+          <option value="Temples">Temples & Spiritual</option>
+          <option value="Wildlife">Wildlife & Nature</option>
+          <option value="Adventure">Adventure & Trekking</option>
+        </select>
+      </div>
+      <div id="destinationsGrid" class="grid"></div>
+    </section>
+
+    <!-- 2. SMART ROUTE PLANNER SECTION -->
+    <section id="routes" class="section">
+      <div class="panel">
+        <h2 data-i18n="routeHeading">Smart Intercity Route Planner</h2>
+        <div class="notice-banner">
+          <strong>Offline Estimate vs. Live Information:</strong> Distance (~1.22x straight-line road winding factor) and travel durations (Road ~52 km/h, Train ~62 km/h, Flight ~720 km/h + 1.5h buffer) are <strong>approximate offline planning estimates</strong>—not live traffic, real highway routing, train timetables, or flight schedules. Use <strong>Open Live Route in Google Maps</strong> (requires internet) for live directions and booking portals for exact schedules.
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="routeOrigin">Starting City / State</label>
+            <select id="routeOrigin"></select>
+          </div>
+          <div class="form-group">
+            <label for="routeDest">Destination City / State</label>
+            <select id="routeDest"></select>
+          </div>
+        </div>
+        <button id="calcRouteBtn" class="btn-primary" type="button">Calculate Route & Travel Options</button>
+        <div id="routeOutput" class="result-box"></div>
+      </div>
+    </section>
+
+    <!-- 3. COMPLETE TRIP & DAY-BY-DAY ITINERARY PLANNER -->
+    <section id="planner" class="section">
+      <div class="panel">
+        <h2 id="plannerFormTitle">Create Complete Day-by-Day Trip Plan</h2>
+        <p class="meta">Plan multi-destination trips with daily places, activities, and notes.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="planTitle">Trip Name *</label>
+            <input type="text" id="planTitle" placeholder="e.g., Golden Triangle & Udaipur Family Tour" />
+          </div>
+          <div class="form-group">
+            <label for="planDestinations">Destinations (Select & Add)</label>
+            <div style="display: flex; gap: 0.4rem;">
+              <select id="planDestSelect" style="flex: 1;"></select>
+              <button type="button" id="addPlanDestBtn" class="btn-secondary">+ Add</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="planStartDate">Start Date *</label>
+            <input type="date" id="planStartDate" />
+          </div>
+          <div class="form-group">
+            <label for="planEndDate">End Date *</label>
+            <input type="date" id="planEndDate" />
+          </div>
+          <div class="form-group">
+            <label for="planTravellers">Travellers</label>
+            <input type="number" id="planTravellers" min="1" max="50" value="2" />
+          </div>
+          <div class="form-group">
+            <label for="planBudget">Estimated Total Budget (₹)</label>
+            <input type="number" id="planBudget" min="0" step="500" value="25000" />
+          </div>
+        </div>
+
+        <div id="selectedDestChips" class="tag-row" style="margin-bottom: 1rem;"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0 0.6rem; flex-wrap: wrap; gap: 0.5rem;">
+          <h3>Day-by-Day Itinerary</h3>
+          <button type="button" id="addDayBtn" class="btn-secondary btn-sm">+ Add Day</button>
+        </div>
+        <div id="daysContainer"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem;">
+          <button type="button" id="saveFullTripBtn" class="btn-primary">💾 Save Complete Trip</button>
+          <button type="button" id="cancelTripEditBtn" style="display: none;">Cancel Edit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SMART BUDGET CALCULATOR SECTION -->
+    <section id="budget" class="section">
+      <div class="panel">
+        <h2 data-i18n="budgetHeading">Smart India Trip Budget Calculator (₹ INR)</h2>
+        <p class="meta">Detailed category-wise trip cost breakdown with per-person calculation. A 1-day trip uses 0 hotel nights (multi-day trips use Days − 1 nights).</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="budgetDest">Primary Destination</label>
+            <select id="budgetDest"></select>
+          </div>
+          <div class="form-group">
+            <label for="budgetDays">Number of Days</label>
+            <input type="number" id="budgetDays" min="1" max="60" value="5" />
+          </div>
+          <div class="form-group">
+            <label for="budgetPeople">Number of Travellers</label>
+            <input type="number" id="budgetPeople" min="1" max="50" value="2" />
+          </div>
+          <div class="form-group">
+            <label for="budgetTransport">Intercity Transportation (Total ₹)</label>
+            <input type="number" id="budgetTransport" min="0" step="500" value="6000" />
+          </div>
+          <div class="form-group">
+            <label for="budgetHotelPerNight">Hotels / Stay (Per Night ₹)</label>
+            <input type="number" id="budgetHotelPerNight" min="0" step="200" value="2500" />
+          </div>
+          <div class="form-group">
+            <label for="budgetFoodPerDay">Food & Meals (Per Person/Day ₹)</label>
+            <input type="number" id="budgetFoodPerDay" min="0" step="100" value="700" />
+          </div>
+          <div class="form-group">
+            <label for="budgetLocalPerDay">Local Transport & Auto/Cab (Per Day ₹)</label>
+            <input type="number" id="budgetLocalPerDay" min="0" step="100" value="600" />
+          </div>
+          <div class="form-group">
+            <label for="budgetActivities">Activities & Sightseeing Tickets (Total ₹)</label>
+            <input type="number" id="budgetActivities" min="0" step="200" value="3000" />
+          </div>
+          <div class="form-group">
+            <label for="budgetShopping">Shopping & Souvenirs (Total ₹)</label>
+            <input type="number" id="budgetShopping" min="0" step="200" value="2500" />
+          </div>
+          <div class="form-group">
+            <label for="budgetEmergency">Emergency Buffer (%)</label>
+            <input type="number" id="budgetEmergency" min="0" max="50" value="10" />
+          </div>
+        </div>
+        <button id="calcBudgetBtn" class="btn-primary" type="button">Calculate Full Budget</button>
+        <div id="budgetOutput" class="result-box"></div>
+      </div>
+    </section>
+
+    <!-- 5. SAVED TRIPS SECTION -->
+    <section id="trips" class="section">
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+          <div>
+            <h2>Saved Trips & Backup Manager</h2>
+            <p class="meta">View, edit, print, or export/import JSON backups of your itineraries.</p>
+          </div>
+          <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" id="exportJsonBtn" class="btn-secondary">⬇ Export JSON Backup</button>
+            <label class="link-btn" style="cursor: pointer;">
+              ⬆ Import JSON Backup
+              <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;" />
+            </label>
+            <button type="button" onclick="window.print()">🖨 Print Itineraries</button>
+          </div>
+        </div>
+        <div id="tripsList"></div>
+      </div>
+    </section>
+
+    <!-- 6. TRAVEL NOTEBOOK & PACKING CHECKLIST SECTION -->
+    <section id="notes" class="section">
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+        <!-- Personal Travel Notes & Reminders -->
+        <div class="panel">
+          <h2>Personal Travel Notes & Reminders</h2>
+          <p class="meta">Stored offline in your browser. Export as a clean .txt file anytime.</p>
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+              <label for="noteCategory">Category</label>
+              <select id="noteCategory">
+                <option value="Trip Note">Trip Note</option>
+                <option value="Important Reminder">Important Reminder</option>
+                <option value="Ticket / PNR Info">Ticket / PNR Info</option>
+                <option value="Local Food & Spots">Local Food & Spots</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="noteTitle">Title *</label>
+              <input type="text" id="noteTitle" placeholder="e.g., Leh Inner Line Permit & Oxygen Reminder" />
+            </div>
+            <div class="form-group">
+              <label for="noteBody">Details *</label>
+              <textarea id="noteBody" rows="4" placeholder="Write your notes, reminders, emergency contacts..."></textarea>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+            <button id="saveNoteBtn" class="btn-primary" type="button">Save Note</button>
+            <button id="cancelEditNoteBtn" type="button" style="display: none;">Cancel Edit</button>
+            <button id="downloadNotesBtn" class="btn-secondary" type="button">⬇ Download (.txt)</button>
+          </div>
+          <div id="notesList" style="margin-top: 1.25rem;"></div>
+        </div>
+
+        <!-- Interactive Packing Checklist -->
+        <div class="panel">
+          <h2>Smart Packing Checklist</h2>
+          <p class="meta">Check off items as you pack. Saved automatically offline.</p>
+          <div style="display: flex; gap: 0.5rem; margin: 1rem 0;">
+            <input type="text" id="newPackItemInput" style="flex: 1;" placeholder="Add item (e.g., Power bank, Gov ID, Sunscreen)..." />
+            <button type="button" id="addPackItemBtn" class="btn-primary">+ Add</button>
+          </div>
+          <div id="packingListContainer" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. OFFICIAL TICKET & HOTEL INFORMATION SECTION -->
+    <section id="bookings" class="section">
+      <div class="panel">
+        <h2>Official & Trusted Ticket & Hotel Portals</h2>
+        <div class="notice-banner">
+          <strong>Important Notice:</strong> Bharat Yatra does <strong>not</strong> process payments or make fake bookings. The buttons below open official government and trusted booking websites in a new tab (requires internet connection).
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div>
+              <span class="badge-type">Train Tickets</span>
+              <h3 style="margin-top: 0.4rem;">IRCTC Official Rail Portal</h3>
+              <p class="meta">Book Indian Railways Reserved Tickets, Tatkal, Vande Bharat, and check PNR status.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-btn" href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">🚆 Open IRCTC.co.in</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge-type">Bus Tickets</span>
+              <h3 style="margin-top: 0.4rem;">State RTC & Intercity Buses</h3>
+              <p class="meta">Book Volvo, Sleeper, and State Transport buses across India.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-btn" href="https://www.redbus.in/" target="_blank" rel="noopener noreferrer">🚌 Open redBus</a>
+              <a class="link-btn" href="https://www.abhibus.com/" target="_blank" rel="noopener noreferrer">🚌 Open AbhiBus</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge-type">Flight Tickets</span>
+              <h3 style="margin-top: 0.4rem;">Domestic & International Flights</h3>
+              <p class="meta">Compare domestic flight schedules and fares across major Indian airports.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-btn" href="https://www.skyscanner.co.in/" target="_blank" rel="noopener noreferrer">✈️ Open Skyscanner</a>
+              <a class="link-btn" href="https://www.makemytrip.com/flights/" target="_blank" rel="noopener noreferrer">✈️ Open MakeMyTrip</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge-type">Hotels & Stays</span>
+              <h3 style="margin-top: 0.4rem;">Hotels, Homestays & Tourism Lodges</h3>
+              <p class="meta">Verify guest reviews and book verified stays across India.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-btn" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">🏨 Open Booking.com</a>
+              <a class="link-btn" href="https://www.goibibo.com/hotels/" target="_blank" rel="noopener noreferrer">🏨 Open Goibibo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TRAVEL ASSISTANT SECTION -->
+    <section id="assistant" class="section">
+      <div class="panel">
+        <h2>Bharat Yatra Travel Assistant</h2>
+        <div class="notice-banner">
+          <strong>Mode Disclosure:</strong> This assistant runs <strong>100% offline using built-in smart keyword rules</strong> (no external AI API key required and works without internet). Ask about any State/UT, budget planning, routes, packing, safety, IRCTC train bookings, or Inner Line Permits (ILP).
+        </div>
+        <div class="quick-chips">
+          <button type="button" class="btn-sm assistant-chip" data-q="Inner Line Permit rules">📜 Permits (ILP)</button>
+          <button type="button" class="btn-sm assistant-chip" data-q="Train booking IRCTC tips">🚆 Train Bookings</button>
+          <button type="button" class="btn-sm assistant-chip" data-q="Budget travel tips">💰 Budget Tips</button>
+          <button type="button" class="btn-sm assistant-chip" data-q="Packing checklist advice">🎒 Packing Tips</button>
+          <button type="button" class="btn-sm assistant-chip" data-q="Travel safety in India">🛡️ Safety Tips</button>
+        </div>
+        <div id="chatBox" class="chat-box">
+          <div class="msg bot">Namaste! I am your offline Bharat Yatra Assistant. Ask me about any Indian State or UT (e.g., Rajasthan, Kerala, Ladakh), routes, train bookings, permits, packing, or safety!</div>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="text" id="chatInput" style="flex: 1;" placeholder="Ask about Ladakh, permits, IRCTC trains, packing, or safety..." />
+          <button id="sendChatBtn" class="btn-primary" type="button">Send</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Complete dataset of all 28 States and 8 Union Territories of India with categories, tips & coordinates
+    const INDIA_DESTINATIONS = [
+      // 28 States
+      { name: "Andhra Pradesh", type: "State", region: "South", capital: "Amaravati", lat: 16.51, lon: 80.64, bestTime: "Oct–Mar", dailyCost: 3000, categories: ["Temples", "Beaches", "Nature"], highlights: "Tirupati Balaji Temple, Araku Valley, Visakhapatnam beaches, Gandikota Canyon", tips: "Book Tirupati darshan slots online well in advance." },
+      { name: "Arunachal Pradesh", type: "State", region: "Northeast", capital: "Itanagar", lat: 27.08, lon: 93.60, bestTime: "Oct–Apr", dailyCost: 3800, categories: ["Mountains", "Adventure", "Temples"], highlights: "Tawang Monastery, Ziro Valley, Sela Pass, Mechuka", tips: "Inner Line Permit (ILP) is mandatory for Indian citizens; PAP for foreigners." },
+      { name: "Assam", type: "State", region: "Northeast", capital: "Dispur", lat: 26.14, lon: 91.73, bestTime: "Nov–Apr", dailyCost: 3200, categories: ["Wildlife", "Temples", "Nature"], highlights: "Kaziranga National Park, Majuli River Island, Kamakhya Temple, Jorhat Tea Estates", tips: "Kaziranga remains closed during monsoon (May–Oct)." },
+      { name: "Bihar", type: "State", region: "East", capital: "Patna", lat: 25.59, lon: 85.13, bestTime: "Oct–Mar", dailyCost: 2500, categories: ["Historical", "Temples"], highlights: "Mahabodhi Temple Bodh Gaya, Nalanda University Ruins, Rajgir, Vaishali", tips: "Visit Bodh Gaya between November and February for pleasant weather." },
+      { name: "Chhattisgarh", type: "State", region: "Central", capital: "Raipur", lat: 21.25, lon: 81.62, bestTime: "Oct–Mar", dailyCost: 2600, categories: ["Wildlife", "Nature", "Historical"], highlights: "Chitrakote Falls, Bastar, Barnawapara Wildlife Sanctuary, Sirpur Heritage", tips: "Post-monsoon (Oct–Dec) offers the best water flow at Chitrakote Falls." },
+      { name: "Goa", type: "State", region: "West", capital: "Panaji", lat: 15.49, lon: 73.82, bestTime: "Nov–Feb", dailyCost: 4800, categories: ["Beaches", "Historical", "Adventure"], highlights: "Palolem & Baga Beaches, Old Goa Churches, Dudhsagar Falls, Fontainhas", tips: "Rent a licensed scooter or taxi; avoid swimming in rough sea during monsoon." },
+      { name: "Gujarat", type: "State", region: "West", capital: "Gandhinagar", lat: 23.21, lon: 72.63, bestTime: "Nov–Feb", dailyCost: 3400, categories: ["Wildlife", "Historical", "Temples"], highlights: "White Rann of Kutch, Gir Lion Safari, Statue of Unity, Somnath & Dwarka", tips: "Book Gir safari and Rann Utsav tents early during winter." },
+      { name: "Haryana", type: "State", region: "North", capital: "Chandigarh", lat: 30.73, lon: 76.77, bestTime: "Oct–Mar", dailyCost: 3100, categories: ["Historical", "Wildlife", "Temples"], highlights: "Kurukshetra Brahma Sarovar, Sultanpur Bird Sanctuary, Morni Hills, Pinjore Gardens", tips: "Early winter mornings are ideal for birdwatching at Sultanpur." },
+      { name: "Himachal Pradesh", type: "State", region: "North", capital: "Shimla", lat: 31.10, lon: 77.17, bestTime: "Mar–Jun, Oct–Feb", dailyCost: 3800, categories: ["Mountains", "Adventure", "Temples"], highlights: "Manali, Spiti Valley, Dharamshala, Kasol, Shimla Toy Train", tips: "Check BRO/HP highway updates before driving to Spiti or Rohtang in winter." },
+      { name: "Jharkhand", type: "State", region: "East", capital: "Ranchi", lat: 23.34, lon: 85.30, bestTime: "Oct–Mar", dailyCost: 2600, categories: ["Wildlife", "Temples", "Nature"], highlights: "Netarhat Hills, Hundru Falls, Betla National Park, Baidyanath Dham Deoghar", tips: "Carry light woolens for Netarhat sunrise viewpoints in winter." },
+      { name: "Karnataka", type: "State", region: "South", capital: "Bengaluru", lat: 12.97, lon: 77.59, bestTime: "Oct–Mar", dailyCost: 3800, categories: ["Historical", "Mountains", "Beaches", "Wildlife"], highlights: "Hampi Ruins, Coorg Coffee Hills, Mysuru Palace, Gokarna Beaches, Chikmagalur", tips: "Hire a local guide in Hampi to explore Vijayanagara architecture properly." },
+      { name: "Kerala", type: "State", region: "South", capital: "Thiruvananthapuram", lat: 8.52, lon: 76.93, bestTime: "Sep–Mar", dailyCost: 4200, categories: ["Mountains", "Beaches", "Wildlife"], highlights: "Alleppey Backwaters, Munnar Tea Hills, Wayanad, Fort Kochi, Kovalam", tips: "Book houseboats in Alleppey through Kerala Tourism approved operators." },
+      { name: "Madhya Pradesh", type: "State", region: "Central", capital: "Bhopal", lat: 23.25, lon: 77.41, bestTime: "Oct–Mar", dailyCost: 3200, categories: ["Wildlife", "Historical", "Temples"], highlights: "Khajuraho Temples, Bandhavgarh & Kanha Tiger Reserves, Ujjain, Orchha, Sanchi", tips: "Tiger safari permits open 120 days ahead on the MP Forest portal." },
+      { name: "Maharashtra", type: "State", region: "West", capital: "Mumbai", lat: 19.07, lon: 72.87, bestTime: "Oct–Mar", dailyCost: 4200, categories: ["Historical", "Mountains", "Beaches", "Wildlife"], highlights: "Ajanta & Ellora Caves, Mumbai, Lonavala, Mahabaleshwar, Tadoba Tiger Reserve", tips: "Ajanta Caves are closed on Mondays; Ellora Caves are closed on Tuesdays." },
+      { name: "Manipur", type: "State", region: "Northeast", capital: "Imphal", lat: 24.81, lon: 93.93, bestTime: "Oct–Apr", dailyCost: 3200, categories: ["Wildlife", "Nature", "Historical"], highlights: "Loktak Floating Lake, Keibul Lamjao National Park, Kangla Fort, Ukhrul", tips: "Check current travel advisories and ILP requirements before planning." },
+      { name: "Meghalaya", type: "State", region: "Northeast", capital: "Shillong", lat: 25.57, lon: 91.89, bestTime: "Oct–May", dailyCost: 3700, categories: ["Mountains", "Adventure", "Nature"], highlights: "Cherrapunji, Double Decker Living Root Bridges Nongriat, Dawki River, Shillong", tips: "Wear sturdy non-slip trekking shoes for the 3,500-step root bridge trek." },
+      { name: "Mizoram", type: "State", region: "Northeast", capital: "Aizawl", lat: 23.72, lon: 92.71, bestTime: "Nov–Mar", dailyCost: 3300, categories: ["Mountains", "Adventure"], highlights: "Aizawl, Reiek Tlang, Vantawng Falls, Phawngpui Blue Mountain", tips: "Inner Line Permit (ILP) required; Sunday is a quiet rest day across the state." },
+      { name: "Nagaland", type: "State", region: "Northeast", capital: "Kohima", lat: 25.67, lon: 94.10, bestTime: "Oct–May", dailyCost: 3500, categories: ["Mountains", "Adventure", "Historical"], highlights: "Dzukou Valley Trek, Kohima War Cemetery, Hornbill Festival (Dec 1–10), Mon", tips: "Obtain an Inner Line Permit (ILP) online or at Dimapur/Kohima." },
+      { name: "Odisha", type: "State", region: "East", capital: "Bhubaneswar", lat: 20.29, lon: 85.82, bestTime: "Oct–Mar", dailyCost: 2900, categories: ["Temples", "Beaches", "Wildlife", "Historical"], highlights: "Konark Sun Temple, Puri Jagannath Temple, Chilika Lake Dolphins, Simlipal", tips: "Visit Chilika Lake at Satapada early morning for Irrawaddy dolphin sightings." },
+      { name: "Punjab", type: "State", region: "North", capital: "Chandigarh", lat: 31.63, lon: 74.87, bestTime: "Oct–Mar", dailyCost: 3200, categories: ["Temples", "Historical"], highlights: "Golden Temple Amritsar, Wagah Border Ceremony, Jallianwala Bagh, Anandpur Sahib", tips: "Cover your head and remove shoes before entering Gurdwara premises." },
+      { name: "Rajasthan", type: "State", region: "North", capital: "Jaipur", lat: 26.91, lon: 75.78, bestTime: "Oct–Mar", dailyCost: 3900, categories: ["Historical", "Wildlife", "Adventure"], highlights: "Jaipur Forts, Udaipur Lakes, Jaisalmer Thar Desert, Jodhpur, Ranthambore", tips: "Carry sun protection and stay hydrated; evenings in desert camps get chilly." },
+      { name: "Sikkim", type: "State", region: "Northeast", capital: "Gangtok", lat: 27.33, lon: 88.61, bestTime: "Mar–Jun, Oct–Dec", dailyCost: 4000, categories: ["Mountains", "Adventure", "Temples"], highlights: "Gangtok, Tsomgo Lake, Nathula Pass, Pelling, Yumthang Valley", tips: "Protected Area Permits for Nathula and North Sikkim are arranged via registered tour operators." },
+      { name: "Tamil Nadu", type: "State", region: "South", capital: "Chennai", lat: 13.08, lon: 80.27, bestTime: "Nov–Mar", dailyCost: 3400, categories: ["Temples", "Historical", "Mountains", "Beaches"], highlights: "Madurai Meenakshi Temple, Ooty, Kodaikanal, Mahabalipuram, Rameswaram", tips: "Follow traditional dress codes when visiting major Dravidian temples." },
+      { name: "Telangana", type: "State", region: "South", capital: "Hyderabad", lat: 17.38, lon: 78.48, bestTime: "Oct–Mar", dailyCost: 3400, categories: ["Historical", "Temples"], highlights: "Charminar, Golconda Fort, Ramoji Film City, Warangal Fort, Ramappa Temple", tips: "Visit Golconda Fort in the morning to avoid afternoon heat during the climb." },
+      { name: "Tripura", type: "State", region: "Northeast", capital: "Agartala", lat: 23.83, lon: 91.28, bestTime: "Oct–Mar", dailyCost: 2800, categories: ["Historical", "Temples"], highlights: "Ujjayanta Palace, Neermahal Water Palace, Unakoti Rock Carvings, Sepahijala", tips: "Unakoti is best reached via Kailashahar or Kumarghat railway station." },
+      { name: "Uttar Pradesh", type: "State", region: "North", capital: "Lucknow", lat: 26.84, lon: 80.94, bestTime: "Oct–Mar", dailyCost: 3100, categories: ["Historical", "Temples"], highlights: "Taj Mahal Agra, Varanasi Ganga Aarti, Ayodhya Ram Mandir, Prayagraj, Lucknow", tips: "Taj Mahal is closed every Friday; buy sunrise entry tickets online." },
+      { name: "Uttarakhand", type: "State", region: "North", capital: "Dehradun", lat: 30.31, lon: 78.03, bestTime: "Mar–Jun, Sep–Nov", dailyCost: 3700, categories: ["Mountains", "Temples", "Adventure", "Wildlife"], highlights: "Rishikesh, Haridwar, Nainital, Valley of Flowers, Kedarnath & Badrinath, Jim Corbett", tips: "Char Dham Yatra registration is mandatory before travelling to high-altitude shrines." },
+      { name: "West Bengal", type: "State", region: "East", capital: "Kolkata", lat: 22.57, lon: 88.36, bestTime: "Oct–Mar", dailyCost: 3400, categories: ["Mountains", "Wildlife", "Historical"], highlights: "Darjeeling Toy Train & Tea Gardens, Sundarbans Mangrove Safari, Kolkata Heritage", tips: "Book Darjeeling Himalayan Railway tickets early during peak season." },
+
+      // 8 Union Territories
+      { name: "Andaman and Nicobar Islands", type: "UT", region: "Islands", capital: "Port Blair", lat: 11.62, lon: 92.72, bestTime: "Oct–May", dailyCost: 5500, categories: ["Beaches", "Adventure", "Historical"], highlights: "Radhanagar Beach Havelock, Neil Island, Cellular Jail, Scuba Diving", tips: "Book inter-island private/government ferries in advance; carry cash for smaller islands." },
+      { name: "Chandigarh", type: "UT", region: "North", capital: "Chandigarh", lat: 30.73, lon: 76.77, bestTime: "Oct–Mar", dailyCost: 3500, categories: ["Historical", "Nature"], highlights: "Rock Garden, Sukhna Lake, Zakir Hussain Rose Garden, Capitol Complex", tips: "Ideal gateway stopover for Himachal Pradesh and Punjab road trips." },
+      { name: "Dadra and Nagar Haveli and Daman and Diu", type: "UT", region: "West", capital: "Daman", lat: 20.42, lon: 72.83, bestTime: "Oct–Mar", dailyCost: 3300, categories: ["Beaches", "Historical"], highlights: "Diu Fort, Naida Caves, Nagoa Beach, Silvassa Vanganga Lake Garden", tips: "Diu is well connected via flights from Mumbai/Ahmedabad and road via Veraval." },
+      { name: "Delhi (NCT)", type: "UT", region: "North", capital: "New Delhi", lat: 28.61, lon: 77.20, bestTime: "Oct–Mar", dailyCost: 4000, categories: ["Historical", "Temples"], highlights: "Red Fort, Qutub Minar, Humayun's Tomb, India Gate, Akshardham, Chandni Chowk", tips: "Use the Delhi Metro (Airport Express & Tourist Card) for fast traffic-free travel." },
+      { name: "Jammu and Kashmir", type: "UT", region: "North", capital: "Srinagar / Jammu", lat: 34.08, lon: 74.79, bestTime: "Mar–Oct, Dec–Feb", dailyCost: 4500, categories: ["Mountains", "Adventure", "Temples"], highlights: "Dal Lake Shikara, Gulmarg Gondola, Pahalgam, Sonamarg, Vaishno Devi", tips: "Prepaid SIM cards from outside J&K do not work; carry postpaid SIMs." },
+      { name: "Ladakh", type: "UT", region: "North", capital: "Leh", lat: 34.15, lon: 77.57, bestTime: "May–Sep", dailyCost: 4800, categories: ["Mountains", "Adventure"], highlights: "Pangong Tso, Nubra Valley, Khardung La, Leh Palace, Magnetic Hill", tips: "Rest for at least 24–48 hours in Leh to acclimatize to high altitude (3,500m)." },
+      { name: "Lakshadweep", type: "UT", region: "Islands", capital: "Kavaratti", lat: 10.56, lon: 72.64, bestTime: "Oct–May", dailyCost: 6000, categories: ["Beaches", "Adventure"], highlights: "Agatti Island, Bangaram Atoll, Coral Reefs, Kayaking & Snorkeling", tips: "Entry permit and police clearance certificate are mandatory for all visitors." },
+      { name: "Puducherry", type: "UT", region: "South", capital: "Puducherry", lat: 11.94, lon: 79.80, bestTime: "Oct–Mar", dailyCost: 3500, categories: ["Beaches", "Historical"], highlights: "White Town French Quarter, Auroville Matrimandir, Promenade Beach, Paradise Beach", tips: "Rent a bicycle or moped to explore White Town's heritage streets." }
+    ];
+
+    const DEFAULT_PACKING = [
+      { id: "p1", text: "Government Photo ID (Passport / Driving Licence / Voter ID)", done: false },
+      { id: "p2", text: "Train / Flight Tickets & Hotel Booking Copies", done: false },
+      { id: "p3", text: "Power Bank, Charging Cables & Universal Adapter", done: false },
+      { id: "p4", text: "Basic First-Aid Kit & Personal Medicines", done: false },
+      { id: "p5", text: "Comfortable Walking Shoes & Weather-Appropriate Clothing", done: false }
+    ];
+
+    const I18N = {
+      en: {
+        appTitle: "Bharat Yatra — All-India Smart Travel Planner",
+        tabExplore: "Explore (28 States & 8 UTs)",
+        tabRoutes: "Smart Route Planner",
+        tabPlanner: "Trip & Day Itinerary",
+        tabBudget: "Smart Budget",
+        tabTrips: "Saved Trips",
+        tabNotes: "Travel Notebook",
+        tabBookings: "Tickets & Hotels",
+        tabAssistant: "Travel Assistant",
+        statCoverage: "India Coverage",
+        statTrips: "Saved Trips",
+        statNotes: "Notebook & Checklists",
+        statStorage: "Storage Mode",
+        routeHeading: "Smart Intercity Route Planner",
+        budgetHeading: "Smart India Trip Budget Calculator (₹ INR)"
+      },
+      hi: {
+        appTitle: "भारत यात्रा — संपूर्ण भारत स्मार्ट ट्रैवल प्लानर",
+        tabExplore: "एक्सप्लोर (28 राज्य और 8 केंद्र शासित प्रदेश)",
+        tabRoutes: "स्मार्ट रूट प्लानर",
+        tabPlanner: "ट्रिप और डे-बाय-डे प्लान",
+        tabBudget: "स्मार्ट बजट कैलकुलेटर",
+        tabTrips: "सेव की गई यात्राएं",
+        tabNotes: "ट्रैवल नोटबुक",
+        tabBookings: "टिकट और होटल",
+        tabAssistant: "ट्रैवल असिस्टेंट",
+        statCoverage: "भारत कवरेज",
+        statTrips: "सेव्ड ट्रिप्स",
+        statNotes: "नोट्स और चेकलिस्ट",
+        statStorage: "स्टोरेज मोड",
+        routeHeading: "स्मार्ट इंटरसिटी रूट प्लानर",
+        budgetHeading: "स्मार्ट भारत यात्रा बजट कैलकुलेटर (₹ INR)"
+      }
+    };
+
+    // Safe localStorage helpers
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        showToast("Warning: Browser storage is full or restricted.");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Application State
+    let savedTrips = loadStorage("bharat_smart_trips", []);
+    let notes = loadStorage("bharat_smart_notes", []);
+    let packingItems = loadStorage("bharat_packing_list", DEFAULT_PACKING);
+    let editingNoteId = null;
+    let editingTripId = null;
+    let currentPlanDestinations = [];
+    let currentPlanDays = [{ day: 1, place: "", activities: "", notes: "" }];
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function updateDashboardStats() {
+      const tripCountEl = document.getElementById("tripCount");
+      if (tripCountEl) tripCountEl.textContent = savedTrips.length;
+      document.getElementById("dashTripCount").textContent = savedTrips.length;
+      document.getElementById("dashNoteCount").textContent = `${notes.length} Notes / ${packingItems.length} Items`;
+    }
+
+    // Network status (Offline / Online)
+    function updateNetworkBadge() {
+      const badge = document.getElementById("networkStatus");
+      if (navigator.onLine) {
+        badge.textContent = "Online";
+        badge.classList.remove("offline");
+      } else {
+        badge.textContent = "Offline Mode";
+        badge.classList.add("offline");
+      }
+    }
+    window.addEventListener("online", updateNetworkBadge);
+    window.addEventListener("offline", updateNetworkBadge);
+    updateNetworkBadge();
+
+    // Dark / Light Mode (with safe localStorage access fallback)
+    const themeToggle = document.getElementById("themeToggle");
+    function getSavedTheme() {
+      try {
+        const t = localStorage.getItem("bharat_theme");
+        return t === "dark" ? "dark" : "light";
+      } catch (e) {
+        return "light";
+      }
+    }
+    function setSavedTheme(val) {
+      try {
+        localStorage.setItem("bharat_theme", val);
+      } catch (e) {
+        // Ignore restricted storage errors so theme toggle still works in-memory
+      }
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+    const savedTheme = getSavedTheme();
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      setSavedTheme(next);
+    });
+
+    // Language Switcher
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const val = e.target.value;
+      if (val === "more") {
+        if (!navigator.onLine) {
+          showToast("Internet connection is required to open Google Translate for additional languages.");
+        } else {
+          window.open("https://translate.google.com/", "_blank", "noopener,noreferrer");
+        }
+        e.target.value = "en";
+        return;
+      }
+
+      const dict = I18N[val] || I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          if (key === "tabTrips") {
+            el.innerHTML = `${dict[key]} (<span id="tripCount">${savedTrips.length}</span>)`;
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+      showToast(val === "hi" ? "भाषा हिन्दी में बदली गई (Offline Ready)" : "Language switched to English (Offline Ready)");
+    });
+
+    // Tab Navigation Helper
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".section").forEach((s) => {
+        s.classList.toggle("active", s.id === tabId);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Populate Dropdowns across all tabs
+    function populateSelects() {
+      const selectors = ["budgetDest", "planDestSelect", "routeOrigin", "routeDest"];
+      selectors.forEach((id) => {
+        const select = document.getElementById(id);
+        INDIA_DESTINATIONS.forEach((d) => {
+          const label = id.startsWith("route") ? `${d.capital} (${d.name})` : `${d.name} (${d.type})`;
+          select.add(new Option(label, d.name));
+        });
+      });
+      document.getElementById("routeOrigin").value = "Delhi (NCT)";
+      document.getElementById("routeDest").value = "Rajasthan";
+    }
+
+    // 1. RENDER 28 STATES & 8 UTs EXPLORER
+    function renderDestinations() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const typeVal = document.getElementById("typeFilter").value;
+      const regionVal = document.getElementById("regionFilter").value;
+      const categoryVal = document.getElementById("categoryFilter").value;
+      const grid = document.getElementById("destinationsGrid");
+
+      const filtered = INDIA_DESTINATIONS.filter((d) => {
+        const matchesType = typeVal === "all" || d.type === typeVal;
+        const matchesRegion = regionVal === "all" || d.region === regionVal;
+        const matchesCat = categoryVal === "all" || d.categories.includes(categoryVal);
+        const matchesSearch =
+          d.name.toLowerCase().includes(query) ||
+          d.capital.toLowerCase().includes(query) ||
+          d.highlights.toLowerCase().includes(query) ||
+          d.tips.toLowerCase().includes(query);
+        return matchesType && matchesRegion && matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="meta">No matching States or Union Territories found. Try clearing filters.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((d) => {
+          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name + " India tourist places")}`;
+          const tagsHtml = d.categories.map((c) => `<span class="mini-tag">${escapeHtml(c)}</span>`).join("");
+          return `
+            <article class="card">
+              <div>
+                <div class="card-header">
+                  <h3>${escapeHtml(d.name)}</h3>
+                  <span class="badge-type">${escapeHtml(d.type)} • ${escapeHtml(d.region)}</span>
+                </div>
+                <p class="meta"><strong>Capital:</strong> ${escapeHtml(d.capital)} | <strong>Best Time:</strong> ${escapeHtml(d.bestTime)}</p>
+                <p class="meta"><strong>Est. Daily Budget:</strong> ₹${d.dailyCost.toLocaleString("en-IN")}/person</p>
+                <div class="tag-row">${tagsHtml}</div>
+                <p class="highlights" style="margin-top: 0.55rem;"><strong>Attractions:</strong> ${escapeHtml(d.highlights)}</p>
+                <div class="tip-box">💡 <strong>Tip:</strong> ${escapeHtml(d.tips)}</div>
+              </div>
+              <div class="card-footer">
+                <a class="link-btn" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+                <button type="button" class="btn-primary btn-sm plan-dest-btn" data-place="${escapeHtml(d.name)}">+ Plan Trip</button>
+                <button type="button" class="btn-sm route-dest-btn" data-place="${escapeHtml(d.name)}">🧭 Route</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".plan-dest-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const place = btn.getAttribute("data-place");
+          if (!currentPlanDestinations.includes(place)) {
+            currentPlanDestinations.push(place);
+          }
+          if (!document.getElementById("planTitle").value.trim()) {
+            document.getElementById("planTitle").value = `${place} Explorer Trip`;
+          }
+          renderPlanDestinations();
+          switchTab("planner");
+          showToast(`${place} added to Trip Planner!`);
+        });
+      });
+
+      grid.querySelectorAll(".route-dest-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const place = btn.getAttribute("data-place");
+          document.getElementById("routeDest").value = place;
+          calculateRoute();
+          switchTab("routes");
+        });
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderDestinations);
+    document.getElementById("typeFilter").addEventListener("change", renderDestinations);
+    document.getElementById("regionFilter").addEventListener("change", renderDestinations);
+    document.getElementById("categoryFilter").addEventListener("change", renderDestinations);
+
+    // 2. SMART ROUTE PLANNER (Offline Haversine + road factor estimate + Google Maps live link)
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.22);
+    }
+
+    function calculateRoute() {
+      const originName = document.getElementById("routeOrigin").value;
+      const destName = document.getElementById("routeDest").value;
+      const out = document.getElementById("routeOutput");
+
+      if (originName === destName) {
+        out.innerHTML = `<p style="color: #dc2626; font-weight: 600;">Please select two different locations to calculate an intercity route.</p>`;
+        return;
+      }
+
+      const orig = INDIA_DESTINATIONS.find((d) => d.name === originName);
+      const dest = INDIA_DESTINATIONS.find((d) => d.name === destName);
+      const distKm = haversineKm(orig.lat, orig.lon, dest.lat, dest.lon);
+
+      const isIsland = orig.region === "Islands" || dest.region === "Islands";
+      const roadHours = (distKm / 52).toFixed(1);
+      const trainHours = (distKm / 62).toFixed(1);
+      const flightHours = (distKm / 720 + 1.5).toFixed(1);
+
+      const gmapsDirUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig.capital + ", " + orig.name)}&destination=${encodeURIComponent(dest.capital + ", " + dest.name)}`;
+
+      out.innerHTML = `
+        <h3>${escapeHtml(orig.capital)} (${escapeHtml(orig.name)}) → ${escapeHtml(dest.capital)} (${escapeHtml(dest.name)})</h3>
+        <p class="meta" style="margin-bottom: 0.75rem;">
+          <strong>Offline Estimate Only:</strong> Approx. ~${distKm.toLocaleString("en-IN")} km (straight-line distance × 1.22 road factor). Not live traffic, real highway routing, train timetables, or flight schedules.
+        </p>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 1rem;">
+          <div class="note-item" style="margin:0;">
+            <strong>🚗 By Road / Bus (Offline Est.)</strong>
+            <p class="meta">${isIsland ? "Not directly connected by mainland road (Ferry/Flight required)." : `Approx. ~${roadHours} hrs at ~52 km/h avg (no live traffic)`}</p>
+          </div>
+          <div class="note-item" style="margin:0;">
+            <strong>🚆 By Indian Railways (Offline Est.)</strong>
+            <p class="meta">${isIsland ? "No direct rail link to islands." : `Approx. ~${trainHours} hrs at ~62 km/h avg (check IRCTC for real timetable)`}</p>
+          </div>
+          <div class="note-item" style="margin:0;">
+            <strong>✈️ By Flight (Offline Est.)</strong>
+            <p class="meta">Approx. ~${flightHours} hrs at ~720 km/h + 1.5h airport buffer (check airline schedule)</p>
+          </div>
+        </div>
+        <a class="btn-primary link-btn" style="color:#ffffff;" href="${gmapsDirUrl}" target="_blank" rel="noopener noreferrer">🗺️ Open Live Route in Google Maps (Requires Internet)</a>
+      `;
+    }
+
+    document.getElementById("calcRouteBtn").addEventListener("click", calculateRoute);
+
+    // 3. COMPLETE TRIP & DAY-BY-DAY ITINERARY PLANNER
+    function renderPlanDestinations() {
+      const container = document.getElementById("selectedDestChips");
+      if (!currentPlanDestinations.length) {
+        container.innerHTML = `<span class="meta">No destinations selected yet. Select a State/UT above and click "+ Add".</span>`;
+        return;
+      }
+      container.innerHTML = currentPlanDestinations
+        .map(
+          (dest) => `
+          <span class="mini-tag" style="font-size:0.84rem; padding:0.3rem 0.65rem;">
+            ${escapeHtml(dest)}
+            <button type="button" class="remove-plan-dest" data-dest="${escapeHtml(dest)}" style="border:none; background:none; padding:0 0 0 0.35rem; color:#dc2626; font-weight:800;">×</button>
+          </span>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll(".remove-plan-dest").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-dest");
+          currentPlanDestinations = currentPlanDestinations.filter((d) => d !== target);
+          renderPlanDestinations();
+        });
+      });
+    }
+
+    function renderPlanDays() {
+      const container = document.getElementById("daysContainer");
+      container.innerHTML = currentPlanDays
+        .map(
+          (item, idx) => `
+          <div class="day-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+              <strong>Day ${idx + 1}</strong>
+              ${currentPlanDays.length > 1 ? `<button type="button" class="btn-danger btn-sm remove-day-btn" data-idx="${idx}">Remove Day</button>` : ""}
+            </div>
+            <div class="form-grid" style="margin:0;">
+              <div class="form-group">
+                <label>Place / City</label>
+                <input type="text" class="day-place-input" data-idx="${idx}" value="${escapeHtml(item.place)}" placeholder="e.g., Jaipur Old City" />
+              </div>
+              <div class="form-group">
+                <label>Activities & Sightseeing</label>
+                <input type="text" class="day-act-input" data-idx="${idx}" value="${escapeHtml(item.activities)}" placeholder="e.g., Amber Fort, Hawa Mahal, Johari Bazaar" />
+              </div>
+              <div class="form-group">
+                <label>Day Notes / Timings</label>
+                <input type="text" class="day-note-input" data-idx="${idx}" value="${escapeHtml(item.notes)}" placeholder="e.g., Start at 8:00 AM, carry water" />
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll(".day-place-input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          currentPlanDays[Number(e.target.dataset.idx)].place = e.target.value;
+        });
+      });
+      container.querySelectorAll(".day-act-input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          currentPlanDays[Number(e.target.dataset.idx)].activities = e.target.value;
+        });
+      });
+      container.querySelectorAll(".day-note-input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          currentPlanDays[Number(e.target.dataset.idx)].notes = e.target.value;
+        });
+      });
+      container.querySelectorAll(".remove-day-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          currentPlanDays.splice(idx, 1);
+          renderPlanDays();
+        });
+      });
+    }
+
+    document.getElementById("addPlanDestBtn").addEventListener("click", () => {
+      const val = document.getElementById("planDestSelect").value;
+      if (val && !currentPlanDestinations.includes(val)) {
+        currentPlanDestinations.push(val);
+        renderPlanDestinations();
+      }
+    });
+
+    document.getElementById("addDayBtn").addEventListener("click", () => {
+      currentPlanDays.push({ day: currentPlanDays.length + 1, place: "", activities: "", notes: "" });
+      renderPlanDays();
+    });
+
+    function resetPlannerForm() {
+      editingTripId = null;
+      document.getElementById("plannerFormTitle").textContent = "Create Complete Day-by-Day Trip Plan";
+      document.getElementById("saveFullTripBtn").textContent = "💾 Save Complete Trip";
+      document.getElementById("cancelTripEditBtn").style.display = "none";
+      document.getElementById("planTitle").value = "";
+      document.getElementById("planStartDate").value = "";
+      document.getElementById("planEndDate").value = "";
+      document.getElementById("planTravellers").value = "2";
+      document.getElementById("planBudget").value = "25000";
+      currentPlanDestinations = [];
+      currentPlanDays = [{ day: 1, place: "", activities: "", notes: "" }];
+      renderPlanDestinations();
+      renderPlanDays();
+    }
+
+    document.getElementById("cancelTripEditBtn").addEventListener("click", resetPlannerForm);
+    document.getElementById("planTravellers").addEventListener("input", (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!Number.isNaN(val) && val > 50) {
+        e.target.value = "50";
+        showToast("Maximum 50 travellers allowed.");
+      }
+    });
+
+
+    document.getElementById("saveFullTripBtn").addEventListener("click", () => {
+      const title = document.getElementById("planTitle").value.trim();
+      const startDate = document.getElementById("planStartDate").value;
+      const endDate = document.getElementById("planEndDate").value;
+      const rawPlanTravellers = parseInt(document.getElementById("planTravellers").value, 10);
+      if (Number.isNaN(rawPlanTravellers) || rawPlanTravellers < 1 || rawPlanTravellers > 50) {
+        showToast("Travellers must be between 1 and 50.");
+        return;
+      }
+      const travellers = rawPlanTravellers;
+      const budget = Math.max(0, parseFloat(document.getElementById("planBudget").value) || 0);
+
+      if (!title) {
+        showToast("Please enter a Trip Name.");
+        return;
+      }
+      if (!currentPlanDestinations.length) {
+        showToast("Please add at least one Destination using '+ Add'.");
+        return;
+      }
+      if (!startDate || !endDate) {
+        showToast("Please select both Start Date and End Date.");
+        return;
+      }
+      if (endDate < startDate) {
+        showToast("End Date cannot be earlier than Start Date.");
+        return;
+      }
+
+      const destinations = [...currentPlanDestinations];
+
+      const tripRecord = {
+        id: editingTripId || String(Date.now()),
+        title,
+        destinations,
+        startDate: startDate || "Flexible",
+        endDate: endDate || "Flexible",
+        travellers,
+        budget,
+        itinerary: currentPlanDays.map((d, idx) => ({
+          day: idx + 1,
+          place: d.place.trim(),
+          activities: d.activities.trim(),
+          notes: d.notes.trim()
+        }))
+      };
+
+      if (editingTripId) {
+        savedTrips = savedTrips.map((t) => (t.id === editingTripId ? tripRecord : t));
+        showToast("Trip plan updated!");
+      } else {
+        savedTrips.unshift(tripRecord);
+        showToast("Complete trip saved to Saved Trips!");
+      }
+
+      saveStorage("bharat_smart_trips", savedTrips);
+      resetPlannerForm();
+      renderTrips();
+      updateDashboardStats();
+      switchTab("trips");
+    });
+
+    // 4. SMART BUDGET CALCULATOR (1-day trip = 0 hotel nights; multi-day = days - 1 nights)
+    function calculateBudget() {
+      const destName = document.getElementById("budgetDest").value;
+      const outEl = document.getElementById("budgetOutput");
+      const showBudgetError = (msg) => {
+        outEl.innerHTML = `<p style="color: #dc2626; font-weight: 700;">⚠️ Error: ${escapeHtml(msg)}</p>`;
+        showToast(msg);
+      };
+
+      const days = parseInt(document.getElementById("budgetDays").value, 10);
+      const people = parseInt(document.getElementById("budgetPeople").value, 10);
+      const transport = parseFloat(document.getElementById("budgetTransport").value);
+      const hotelPerNight = parseFloat(document.getElementById("budgetHotelPerNight").value);
+      const foodPerDay = parseFloat(document.getElementById("budgetFoodPerDay").value);
+      const localPerDay = parseFloat(document.getElementById("budgetLocalPerDay").value);
+      const activities = parseFloat(document.getElementById("budgetActivities").value);
+      const shopping = parseFloat(document.getElementById("budgetShopping").value);
+      const emergencyPct = parseFloat(document.getElementById("budgetEmergency").value);
+
+      if (Number.isNaN(days) || days < 1 || days > 60) {
+        return showBudgetError("Number of Days must be between 1 and 60.");
+      }
+      if (Number.isNaN(people) || people < 1 || people > 50) {
+        return showBudgetError("Number of Travellers must be between 1 and 50.");
+      }
+      if ([transport, hotelPerNight, foodPerDay, localPerDay, activities, shopping].some((v) => Number.isNaN(v) || v < 0)) {
+        return showBudgetError("Cost fields cannot be negative or empty/invalid.");
+      }
+      if (Number.isNaN(emergencyPct) || emergencyPct < 0 || emergencyPct > 50) {
+        return showBudgetError("Emergency Buffer (%) must be between 0 and 50.");
+      }
+
+      const nights = days <= 1 ? 0 : days - 1;
+      const roomsNeeded = nights > 0 ? Math.ceil(people / 2) : 0;
+      const totalHotels = hotelPerNight * nights * roomsNeeded;
+      const totalFood = foodPerDay * days * people;
+      const totalLocal = localPerDay * days;
+
+      const subtotal = transport + totalHotels + totalFood + totalLocal + activities + shopping;
+      const emergencyAmt = Math.round((subtotal * emergencyPct) / 100);
+      const grandTotal = subtotal + emergencyAmt;
+      const perPersonCost = Math.round(grandTotal / people);
+
+      document.getElementById("budgetOutput").innerHTML = `
+        <h3>Budget Breakdown for ${escapeHtml(destName)} (${days} ${days === 1 ? "Day" : "Days"}, ${nights} ${nights === 1 ? "Night" : "Nights"}, ${people} Travellers)</h3>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0.85rem 0;">
+          <div><strong>1. Intercity Transport:</strong> ₹${transport.toLocaleString("en-IN")}</div>
+          <div><strong>2. Hotels (${nights} ${nights === 1 ? "night" : "nights"}, ${roomsNeeded} ${roomsNeeded === 1 ? "room" : "rooms"}):</strong> ₹${totalHotels.toLocaleString("en-IN")}</div>
+          <div><strong>3. Food & Meals:</strong> ₹${totalFood.toLocaleString("en-IN")}</div>
+          <div><strong>4. Local Transport:</strong> ₹${totalLocal.toLocaleString("en-IN")}</div>
+          <div><strong>5. Activities & Tickets:</strong> ₹${activities.toLocaleString("en-IN")}</div>
+          <div><strong>6. Shopping:</strong> ₹${shopping.toLocaleString("en-IN")}</div>
+          <div><strong>7. Emergency Buffer (${emergencyPct}%):</strong> ₹${emergencyAmt.toLocaleString("en-IN")}</div>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:0.75rem 0;" />
+        <p style="font-size: 1.15rem; color: var(--primary);"><strong>Total Estimated Budget: ₹${grandTotal.toLocaleString("en-IN")}</strong></p>
+        <p style="font-size: 1rem; color: var(--secondary);"><strong>Cost Per Person: ₹${perPersonCost.toLocaleString("en-IN")}</strong></p>
+      `;
+    }
+
+    document.getElementById("calcBudgetBtn").addEventListener("click", calculateBudget);
+
+    // 5. SAVED TRIPS, EDIT, DELETE, TXT DOWNLOAD & JSON BACKUP EXPORT/IMPORT
+    function renderTrips() {
+      const list = document.getElementById("tripsList");
+      updateDashboardStats();
+
+      if (!savedTrips.length) {
+        list.innerHTML = `<p class="meta">No saved trips yet. Create one in "Trip & Day Itinerary" or import a JSON backup.</p>`;
+        return;
+      }
+
+      list.innerHTML = savedTrips
+        .map((t) => {
+          const destsText = (t.destinations || []).join(", ");
+          const primaryDest = (t.destinations && t.destinations[0]) || "India";
+          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(primaryDest + " India")}`;
+          const daysHtml = (t.itinerary || [])
+            .map(
+              (d) => `
+              <li style="margin-left: 1.2rem; margin-top: 0.3rem; font-size: 0.88rem;">
+                <strong>Day ${d.day}:</strong> ${escapeHtml(d.place || "General Exploration")}
+                ${d.activities ? ` — ${escapeHtml(d.activities)}` : ""}
+                ${d.notes ? ` <span class="meta">(${escapeHtml(d.notes)})</span>` : ""}
+              </li>
+            `
+            )
+            .join("");
+
+          return `
+            <div class="trip-item">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem;">
+                <div>
+                  <h3 style="margin-bottom:0.2rem;">${escapeHtml(t.title)}</h3>
+                  <div class="meta"><strong>Destinations:</strong> ${escapeHtml(destsText)} | <strong>Dates:</strong> ${escapeHtml(t.startDate)} to ${escapeHtml(t.endDate)}</div>
+                  <div class="meta"><strong>Travellers:</strong> ${t.travellers || 1} | <strong>Est. Budget:</strong> ₹${Number(t.budget || 0).toLocaleString("en-IN")}</div>
+                </div>
+                <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+                  <a class="link-btn" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">📍 Map</a>
+                  <button type="button" class="btn-sm download-trip-btn" data-id="${escapeHtml(t.id)}">⬇ .txt</button>
+                  <button type="button" class="btn-sm edit-trip-btn" data-id="${escapeHtml(t.id)}">Edit</button>
+                  <button type="button" class="btn-danger btn-sm delete-trip-btn" data-id="${escapeHtml(t.id)}">Delete</button>
+                </div>
+              </div>
+              ${daysHtml ? `<ul style="margin-top:0.65rem;">${daysHtml}</ul>` : ""}
+            </div>
+          `;
+        })
+        .join("");
+
+      list.querySelectorAll(".edit-trip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const trip = savedTrips.find((x) => x.id === btn.dataset.id);
+          if (!trip) return;
+          editingTripId = trip.id;
+          document.getElementById("plannerFormTitle").textContent = "Edit Saved Trip Plan";
+          document.getElementById("saveFullTripBtn").textContent = "💾 Update Trip Plan";
+          document.getElementById("cancelTripEditBtn").style.display = "inline-flex";
+          document.getElementById("planTitle").value = trip.title;
+          document.getElementById("planStartDate").value = trip.startDate !== "Flexible" ? trip.startDate : "";
+          document.getElementById("planEndDate").value = trip.endDate !== "Flexible" ? trip.endDate : "";
+          document.getElementById("planTravellers").value = trip.travellers || 1;
+          document.getElementById("planBudget").value = trip.budget || 0;
+          currentPlanDestinations = [...(trip.destinations || [])];
+          currentPlanDays =
+            trip.itinerary && trip.itinerary.length
+              ? trip.itinerary.map((d) => ({ ...d }))
+              : [{ day: 1, place: "", activities: "", notes: "" }];
+          renderPlanDestinations();
+          renderPlanDays();
+          switchTab("planner");
+        });
+      });
+
+      list.querySelectorAll(".delete-trip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          savedTrips = savedTrips.filter((t) => t.id !== btn.dataset.id);
+          saveStorage("bharat_smart_trips", savedTrips);
+          renderTrips();
+          showToast("Trip deleted.");
+        });
+      });
+
+      list.querySelectorAll(".download-trip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const trip = savedTrips.find((x) => x.id === btn.dataset.id);
+          if (!trip) return;
+          const lines = [
+            `BHARAT YATRA ITINERARY: ${trip.title}`,
+            `Destinations: ${(trip.destinations || []).join("\n");
+          triggerDownload(lines, `${trip.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "trip"}.txt`, "text/plain");
+          showToast("Trip itinerary downloaded (.txt)!");
+        });
+      });
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: `${mimeType};charset=utf-8` });
+      if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === "function") {
+        window.navigator.msSaveOrOpenBlob(blob, filename);
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        if (a.parentNode) document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 4000);
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const backup = {
+        app: "Bharat Yatra Smart Travel Planner",
+        exportedAt: new Date().toISOString(),
+        trips: savedTrips,
+        notes: notes,
+        packingList: packingItems
+      };
+      triggerDownload(JSON.stringify(backup, null, 2), "bharat-yatra-backup.json", "application/json");
+      showToast("Full JSON backup exported!");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("Backup root must be a JSON object.");
+          }
+          const hasAnySection =
+            Object.prototype.hasOwnProperty.call(parsed, "trips") ||
+            Object.prototype.hasOwnProperty.call(parsed, "notes") ||
+            Object.prototype.hasOwnProperty.call(parsed, "packingList");
+          if (!hasAnySection) {
+            throw new Error("Backup is missing trips, notes, or packingList data.");
+          }
+
+          if (Object.prototype.hasOwnProperty.call(parsed, "trips")) {
+            if (!Array.isArray(parsed.trips)) throw new Error("'trips' must be an array.");
+            savedTrips = parsed.trips.map((t, i) => {
+              if (!t || typeof t !== "object" || Array.isArray(t)) {
+                throw new Error(`Trip #${i + 1} is not a valid object.`);
+              }
+              const title = typeof t.title === "string" ? t.title.trim() : "";
+              if (!title) throw new Error(`Trip #${i + 1} is missing a valid title.`);
+              if (!Array.isArray(t.destinations) || t.destinations.length === 0) {
+                throw new Error(`Trip "${title}" must include at least one destination.`);
+              }
+              const cleanDests = t.destinations.map((d) => (typeof d === "string" ? d.trim() : "")).filter(Boolean);
+              if (cleanDests.length !== t.destinations.length) {
+                throw new Error(`Trip "${title}" contains an invalid destination entry.`);
+              }
+              const trav = parseInt(t.travellers, 10);
+              if (Number.isNaN(trav) || trav < 1 || trav > 50) {
+                throw new Error(`Trip "${title}" has invalid travellers count (must be 1–50).`);
+              }
+              const bud = parseFloat(t.budget);
+              if (Number.isNaN(bud) || bud < 0) {
+                throw new Error(`Trip "${title}" has an invalid budget.`);
+              }
+              if (!Array.isArray(t.itinerary)) {
+                throw new Error(`Trip "${title}" is missing a valid itinerary array.`);
+              }
+              const cleanItinerary = t.itinerary.map((d, dIdx) => {
+                if (!d || typeof d !== "object" || Array.isArray(d)) {
+                  throw new Error(`Trip "${title}" has an invalid day entry at index ${dIdx + 1}.`);
+                }
+                const dayNum = parseInt(d.day, 10);
+                if (Number.isNaN(dayNum) || dayNum < 1) {
+                  throw new Error(`Trip "${title}" has an invalid day number at index ${dIdx + 1}.`);
+                }
+                return {
+                  day: dayNum,
+                  place: typeof d.place === "string" ? d.place.trim() : "",
+                  activities: typeof d.activities === "string" ? d.activities.trim() : "",
+                  notes: typeof d.notes === "string" ? d.notes.trim() : ""
+                };
+              });
+
+              return {
+                id: String(t.id ?? (Date.now() + i)),
+                title,
+                destinations: cleanDests,
+                startDate: typeof t.startDate === "string" && t.startDate.trim() ? t.startDate.trim() : "Flexible",
+                endDate: typeof t.endDate === "string" && t.endDate.trim() ? t.endDate.trim() : "Flexible",
+                travellers: trav,
+                budget: bud,
+                itinerary: cleanItinerary
+              };
+            });
+          }
+
+          if (Object.prototype.hasOwnProperty.call(parsed, "notes")) {
+            if (!Array.isArray(parsed.notes)) throw new Error("'notes' must be an array.");
+            notes = parsed.notes.map((n, i) => {
+              if (!n || typeof n !== "object" || Array.isArray(n)) {
+                throw new Error(`Note #${i + 1} is invalid.`);
+              }
+              const title = typeof n.title === "string" ? n.title.trim() : "";
+              const body = typeof n.body === "string" ? n.body.trim() : "";
+              if (!title || !body) {
+                throw new Error(`Note #${i + 1} is incomplete (title and body are required).`);
+              }
+              return {
+                id: String(n.id ?? (Date.now() + i)),
+                category: typeof n.category === "string" && n.category.trim() ? n.category.trim() : "Trip Note",
+                title,
+                body,
+                updatedAt: typeof n.updatedAt === "string" && n.updatedAt.trim() ? n.updatedAt.trim() : new Date().toLocaleString("en-IN")
+              };
+            });
+          }
+
+          if (Object.prototype.hasOwnProperty.call(parsed, "packingList")) {
+            if (!Array.isArray(parsed.packingList)) throw new Error("'packingList' must be an array.");
+            packingItems = parsed.packingList.map((p, i) => {
+              if (!p || typeof p !== "object" || Array.isArray(p)) {
+                throw new Error(`Packing item #${i + 1} is invalid.`);
+              }
+              const text = typeof p.text === "string" ? p.text.trim() : "";
+              if (!text) {
+                throw new Error(`Packing item #${i + 1} is missing text.`);
+              }
+              if (typeof p.done !== "boolean") {
+                throw new Error(`Packing item "${text}" has invalid 'done' status (must be true/false).`);
+              }
+              return {
+                id: String(p.id ?? ("p_" + Date.now() + "_" + i)),
+                text,
+                done: p.done
+              };
+            });
+          }
+
+          saveStorage("bharat_smart_trips", savedTrips);
+          saveStorage("bharat_smart_notes", notes);
+          saveStorage("bharat_packing_list", packingItems);
+          renderTrips();
+          renderNotes();
+          renderPackingList();
+          updateDashboardStats();
+          showToast("Backup validated and restored successfully!");
+        } catch (err) {
+          showToast(`Import Rejected: ${err.message || "Invalid JSON backup file."}`);
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // 6. TRAVEL NOTEBOOK & PACKING CHECKLIST
+    function renderNotes() {
+      const list = document.getElementById("notesList");
+      updateDashboardStats();
+      if (!notes.length) {
+        list.innerHTML = `<p class="meta">No travel notes yet. Add your first note or reminder above.</p>`;
+        return;
+      }
+
+      list.innerHTML = notes
+        .map(
+          (n) => `
+          <div class="note-item">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+              <div>
+                <span class="badge-type">${escapeHtml(n.category || "Note")}</span>
+                <strong style="display:block; margin-top:0.25rem;">${escapeHtml(n.title)}</strong>
+                <div class="meta">Updated: ${escapeHtml(n.updatedAt)}</div>
+              </div>
+              <div style="display:flex; gap:0.4rem;">
+                <button type="button" class="btn-sm edit-note-btn" data-id="${escapeHtml(n.id)}">Edit</button>
+                <button type="button" class="btn-danger btn-sm delete-note-btn" data-id="${escapeHtml(n.id)}">Delete</button>
+              </div>
+            </div>
+            <p style="margin-top:0.6rem; white-space:pre-wrap; font-size:0.9rem;">${escapeHtml(n.body)}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      list.querySelectorAll(".edit-note-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = notes.find((n) => n.id === btn.dataset.id);
+          if (!target) return;
+          editingNoteId = target.id;
+          document.getElementById("noteCategory").value = target.category || "Trip Note";
+          document.getElementById("noteTitle").value = target.title;
+          document.getElementById("noteBody").value = target.body;
+          document.getElementById("saveNoteBtn").textContent = "Update Note";
+          document.getElementById("cancelEditNoteBtn").style.display = "inline-flex";
+        });
+      });
+
+      list.querySelectorAll(".delete-note-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          notes = notes.filter((n) => n.id !== btn.dataset.id);
+          saveStorage("bharat_smart_notes", notes);
+          renderNotes();
+          showToast("Note deleted.");
+        });
+      });
+    }
+
+    document.getElementById("saveNoteBtn").addEventListener("click", () => {
+      const category = document.getElementById("noteCategory").value;
+      const title = document.getElementById("noteTitle").value.trim();
+      const body = document.getElementById("noteBody").value.trim();
+      if (!title || !body) {
+        showToast("Please enter both note title and details.");
+        return;
+      }
+
+      const now = new Date().toLocaleString("en-IN");
+      if (editingNoteId) {
+        notes = notes.map((n) => (n.id === editingNoteId ? { ...n, category, title, body, updatedAt: now } : n));
+        editingNoteId = null;
+        document.getElementById("saveNoteBtn").textContent = "Save Note";
+        document.getElementById("cancelEditNoteBtn").style.display = "none";
+        showToast("Note updated!");
+      } else {
+        notes.unshift({ id: String(Date.now()), category, title, body, updatedAt: now });
+        showToast("Note saved!");
+      }
+
+      saveStorage("bharat_smart_notes", notes);
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteBody").value = "";
+      renderNotes();
+    });
+
+    document.getElementById("cancelEditNoteBtn").addEventListener("click", () => {
+      editingNoteId = null;
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteBody").value = "";
+      document.getElementById("saveNoteBtn").textContent = "Save Note";
+      document.getElementById("cancelEditNoteBtn").style.display = "none";
+    });
+
+    document.getElementById("downloadNotesBtn").addEventListener("click", () => {
+      if (!notes.length) {
+        showToast("No notes available to download.");
+        return;
+      }
+      const txt = notes
+        .map((n) => `[${n.category || "Note"}] ${n.title} (${n.updatedAt})
+${n.body}
+`)
+        .join("\n---\n\n");
+      triggerDownload(txt, "bharat-yatra-notes.txt", "text/plain");
+      showToast("Notes downloaded (.txt)!");
+    });
+
+    // Packing Checklist
+    function renderPackingList() {
+      const box = document.getElementById("packingListContainer");
+      updateDashboardStats();
+      if (!packingItems.length) {
+        box.innerHTML = `<p class="meta" style="padding:1rem;">Checklist is empty. Add items above.</p>`;
+        return;
+      }
+      box.innerHTML = packingItems
+        .map(
+          (item) => `
+          <div class="checklist-row ${item.done ? "done" : ""}">
+            <label>
+              <input type="checkbox" class="pack-check" data-id="${escapeHtml(item.id)}" ${item.done ? "checked" : ""} />
+              <span>${escapeHtml(item.text)}</span>
+            </label>
+            <button type="button" class="btn-sm del-pack-btn" data-id="${escapeHtml(item.id)}" style="border:none; color:#dc2626;">✕</button>
+          </div>
+        `
+        )
+        .join("");
+
+      box.querySelectorAll(".pack-check").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const item = packingItems.find((p) => p.id === chk.dataset.id);
+          if (item) item.done = chk.checked;
+          saveStorage("bharat_packing_list", packingItems);
+          renderPackingList();
+        });
+      });
+
+      box.querySelectorAll(".del-pack-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          packingItems = packingItems.filter((p) => p.id !== btn.dataset.id);
+          saveStorage("bharat_packing_list", packingItems);
+          renderPackingList();
+        });
+      });
+    }
+
+    document.getElementById("addPackItemBtn").addEventListener("click", () => {
+      const input = document.getElementById("newPackItemInput");
+      const text = input.value.trim();
+      if (!text) return;
+      packingItems.push({ id: "p_" + Date.now(), text, done: false });
+      saveStorage("bharat_packing_list", packingItems);
+      input.value = "";
+      renderPackingList();
+    });
+
+    // 8. OFFLINE KEYWORD TRAVEL ASSISTANT
+    function replyAssistant(promptText) {
+      const q = promptText.toLowerCase();
+      const matched = INDIA_DESTINATIONS.find((d) => q.includes(d.name.toLowerCase()) || q.includes(d.capital.toLowerCase()));
+      if (matched) {
+        return `${matched.name} (${matched.type}, Capital: ${matched.capital}): Best visited during ${matched.bestTime}. Highlights: ${matched.highlights}. Est. daily budget: ₹${matched.dailyCost.toLocaleString("en-IN")}/person. Tip: ${matched.tips}`;
+      }
+      if (q.includes("permit") || q.includes("ilp")) {
+        return "Permits in India: Indian citizens require an Inner Line Permit (ILP) for Arunachal Pradesh, Nagaland, Mizoram, and Manipur, and an Entry Permit for Lakshadweep. Restricted/Protected Area Permits apply for border areas like Nathula (Sikkim) and certain Ladakh sectors.";
+      }
+      if (q.includes("train") || q.includes("irctc") || q.includes("railway")) {
+        return "Train Booking Tips: Indian Railways reservations open 60 days in advance on IRCTC. Tatkal tickets open at 10:00 AM (AC classes) and 11:00 AM (Non-AC/Sleeper) one day before departure. Always carry a valid original government photo ID.";
+      }
+      if (q.includes("budget") || q.includes("cost") || q.includes("money")) {
+        return "Budget Planning: Budget travellers spend ₹1,800–₹2,500/day using hostels and 3AC/Sleeper trains. Mid-range family trips average ₹3,500–₹4,800/day. Use the Smart Budget tab to calculate all 7 expense categories (1-day trips use 0 hotel nights).";
+      }
+      if (q.includes("pack") || q.includes("luggage")) {
+        return "Packing Advice: Carry original government ID, digital & printed ticket copies, power bank, personal medicines, sunscreen, and layered clothing for hill stations. Use the Travel Notebook tab to track your packing checklist.";
+      }
+      if (q.includes("safety") || q.includes("safe") || q.includes("emergency")) {
+        return "Travel Safety: Dial 112 for all-India emergency assistance. Use official prepaid taxi booths at airports/stations, keep digital copies of IDs, and check local weather alerts during monsoon or winter hill travel.";
+      }
+      if (q.includes("route") || q.includes("distance")) {
+        return "Route Planning: Open the 'Smart Route Planner' tab for approximate offline road/train/flight estimates between states/UTs, and launch live directions in Google Maps when online.";
+      }
+      return "Offline Assistant Ready! Ask me about any Indian State or UT (e.g., 'Rajasthan', 'Kerala', 'Ladakh', 'Sikkim'), or ask about 'Permits', 'Train bookings', 'Budget', 'Packing', or 'Safety'.";
+    }
+
+    function sendChat(customQuery) {
+      const input = document.getElementById("chatInput");
+      const text = (customQuery || input.value).trim();
+      if (!text) return;
+
+      const box = document.getElementById("chatBox");
+      box.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
+      if (!customQuery) input.value = "";
+
+      const answer = replyAssistant(text);
+      setTimeout(() => {
+        box.innerHTML += `<div class="msg bot">${escapeHtml(answer)}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 150);
+    }
+
+    document.getElementById("sendChatBtn").addEventListener("click", () => sendChat());
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendChat();
+    });
+    document.querySelectorAll(".assistant-chip").forEach((chip) => {
+      chip.addEventListener("click", () => sendChat(chip.dataset.q));
+    });
+
+    // Initialize Application
+    populateSelects();
+    renderDestinations();
+    calculateRoute();
+    renderPlanDestinations();
+    renderPlanDays();
+    calculateBudget();
+    renderTrips();
+    renderNotes();
+    renderPackingList();
+    updateDashboardStats();
+  </script>
+</body>
+</html>
